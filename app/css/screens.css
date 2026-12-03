@@ -1,0 +1,729 @@
+/* The screens around the workout: Home, Days, Day, Finish, Progress,
+   Exercise, Badges, Settings, and the one shown when nothing loads. Every
+   value is a token from tokens.css. */
+
+/* ---- Shared ------------------------------------------------------------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  margin-inline-start: calc(var(--space-3) * -1);
+}
+
+.screen-title {
+  margin-block: var(--space-3) var(--space-5);
+  font-size: var(--title-size);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-heading);
+}
+
+/* Sections are set apart by space and a small heading, never by boxes. */
+.group-name {
+  margin-block-end: var(--space-3);
+  color: var(--color-muted);
+  font-size: var(--type-14);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.sub-heading {
+  font-size: var(--type-16);
+  font-weight: var(--weight-strong);
+}
+
+.rows,
+.row-links {
+  display: flex;
+  flex-direction: column;
+}
+
+.row-words {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.row-note {
+  font-size: var(--type-16);
+  white-space: nowrap;
+}
+
+/* The bottom of a screen with one main action. It stays in reach however
+   long the screen above it is. */
+.footer-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-block-start: var(--space-4);
+  background-color: var(--color-bg);
+}
+
+/* Covers the strip under the button, so a long list scrolls out of sight
+   there too. */
+.footer-actions::after {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  height: calc(env(safe-area-inset-bottom) + var(--space-5));
+  background-color: var(--color-bg);
+  content: "";
+}
+
+.section-actions {
+  display: flex;
+  margin-block-start: var(--space-4);
+}
+
+.section-actions .button {
+  flex: 0 1 auto;
+}
+
+/* A grid of figures: a label over a number. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-4);
+}
+
+/* The label on top and the figure at the bottom, so figures in a row line
+   up even when one label takes two lines. */
+.stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.stat dt {
+  font-size: var(--type-16);
+  line-height: var(--leading-tight);
+}
+
+.stat-value {
+  font-size: var(--type-36);
+}
+
+.middle {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+/* Read by assistive technology, not drawn. */
+.visually-hidden {
+  position: absolute;
+  width: var(--hairline);
+  height: var(--hairline);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Home --------------------------------------------------------------- */
+
+.home {
+  gap: var(--space-5);
+}
+
+.home-name {
+  margin-block-start: var(--space-3);
+  color: var(--color-muted);
+  font-size: var(--type-16);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.home-next {
+  margin-block-start: calc(var(--space-4) * -1);
+  font-size: var(--title-size);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-heading);
+}
+
+/* Stacks of lines with the same space between them. */
+.level-block,
+.home-week,
+.finish-section,
+.key-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.level-line {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+
+.level-number {
+  font-size: var(--level-size);
+}
+
+.level-words {
+  padding-block-end: var(--space-1);
+}
+
+.level-title {
+  font-size: var(--type-24);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-heading);
+}
+
+.home-week-line {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.block-done {
+  color: var(--color-text);
+}
+
+.home-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.day-links,
+.more-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-4);
+}
+
+.day-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  /* "Pull" is narrower than a fingertip on its own. */
+  min-width: var(--tap-min);
+  font-size: var(--type-18);
+  font-weight: var(--weight-strong);
+}
+
+.day-link:active {
+  color: var(--color-muted);
+}
+
+.backup-line {
+  color: var(--color-muted);
+  font-size: var(--type-16);
+}
+
+.home .footer-actions {
+  padding-block-start: 0;
+}
+
+/* ---- Day ---------------------------------------------------------------- */
+
+.day .screen-title {
+  margin-block-end: var(--space-1);
+}
+
+.day-length {
+  margin-block-end: var(--space-5);
+}
+
+.group + .group {
+  margin-block-start: var(--space-5);
+}
+
+.exercise-row {
+  display: grid;
+  grid-template-columns: var(--still-size) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+}
+
+.exercise-row .drawing {
+  width: var(--still-size);
+  height: var(--still-size);
+}
+
+.exercise-name {
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-tight);
+}
+
+.exercise-sets {
+  font-size: var(--type-16);
+}
+
+.exercise-weight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: var(--type-30);
+  text-align: end;
+}
+
+.exercise-weight .weight-words {
+  font-family: var(--font-text);
+  font-size: var(--type-16);
+  font-weight: var(--weight-regular);
+  letter-spacing: normal;
+  line-height: var(--leading-body);
+}
+
+.exercise-weight .up-mark {
+  font-size: var(--type-18);
+}
+
+/* ---- Finish ------------------------------------------------------------- */
+
+.finish {
+  gap: var(--space-5);
+}
+
+.finish-title {
+  margin-block: var(--space-6) 0;
+  font-size: var(--type-48);
+  line-height: var(--leading-tight);
+}
+
+.finish-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.finish-list-name {
+  color: var(--color-text);
+  font-weight: var(--weight-strong);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Two pieces of text on a line, apart, wrapping when they do not fit. */
+.level-line-small {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--space-3);
+}
+
+.level-line-small .reward {
+  font-weight: var(--weight-strong);
+}
+
+.finish-note {
+  font-size: var(--type-16);
+}
+
+/* The one piece of motion on Finish: the XP bar fills in gold, from where it
+   stood before the workout to where it stands now. */
+.reward-fill {
+  transform: scaleX(var(--fill-to));
+  transition: none;
+  animation: reward-fill var(--duration-reward) var(--ease-out) var(--delay-reward) both;
+}
+
+@keyframes reward-fill {
+  from {
+    transform: scaleX(var(--fill-from));
+  }
+  to {
+    transform: scaleX(var(--fill-to));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reward-fill {
+    animation: none;
+  }
+}
+
+/* ---- Progress ----------------------------------------------------------- */
+
+.progress-screen,
+.exercise-screen,
+.badges-screen {
+  gap: var(--space-5);
+}
+
+.progress-screen .screen-title,
+.exercise-screen .screen-title,
+.badges-screen .screen-title {
+  margin-block-end: 0;
+}
+
+.next-title {
+  margin-block-start: calc(var(--space-3) * -1);
+  font-size: var(--type-16);
+}
+
+.progress-section {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The calendar: a month label, then Monday to Sunday. */
+.calendar {
+  display: grid;
+  grid-template-columns: var(--space-7) repeat(7, var(--calendar-cell));
+  gap: var(--space-1);
+  justify-content: start;
+}
+
+.calendar-weekday,
+.calendar-month {
+  font-size: var(--type-14);
+  text-align: center;
+}
+
+.calendar-month {
+  align-self: center;
+  text-align: start;
+}
+
+.calendar-day {
+  width: var(--calendar-cell);
+  height: var(--calendar-cell);
+  border-radius: var(--radius-control);
+  background-color: var(--color-track);
+}
+
+.calendar-day[data-done] {
+  background-color: var(--color-text);
+}
+
+.calendar-day[data-today] {
+  outline: var(--rule) solid var(--color-muted);
+  outline-offset: var(--hairline);
+}
+
+.calendar-day[data-future] {
+  background-color: transparent;
+  outline: var(--hairline) solid var(--color-hairline);
+  outline-offset: calc(var(--hairline) * -1);
+}
+
+.calendar-day.is-active {
+  outline: var(--rule) solid var(--color-text);
+  outline-offset: var(--hairline);
+}
+
+.calendar-readout,
+.muscle-readout {
+  min-height: calc(var(--type-16) * var(--leading-body));
+  margin-block-start: var(--space-3);
+  font-size: var(--type-16);
+}
+
+.muscle-readout {
+  margin-block: 0 var(--space-3);
+}
+
+.muscle-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.muscle-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto var(--space-7);
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-min);
+  border-bottom: var(--hairline) solid var(--color-hairline);
+}
+
+.muscle-count {
+  font-size: var(--type-30);
+  text-align: end;
+}
+
+/* ---- Charts ------------------------------------------------------------- */
+
+.chart {
+  margin: 0;
+}
+
+.chart-readout {
+  min-height: calc(var(--type-14) * var(--leading-body) + var(--type-30));
+}
+
+.chart-date {
+  font-size: var(--type-14);
+}
+
+.chart-readings {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
+}
+
+.chart-reading {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: var(--type-16);
+}
+
+.chart-value {
+  font-size: var(--type-30);
+}
+
+.chart-plot {
+  width: 100%;
+  height: auto;
+  margin-block-start: var(--space-2);
+  touch-action: pan-y;
+}
+
+.chart-grid {
+  stroke: var(--color-hairline);
+  stroke-width: var(--hairline);
+  vector-effect: non-scaling-stroke;
+}
+
+.chart-label {
+  fill: var(--color-muted);
+  font-family: var(--font-text);
+  font-size: var(--type-14);
+}
+
+.chart-crosshair {
+  stroke: var(--color-muted);
+  stroke-width: var(--hairline);
+  vector-effect: non-scaling-stroke;
+}
+
+.chart-line {
+  fill: none;
+  stroke-width: var(--chart-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Each dot wears a ring of the page's colour, so where lines cross it
+   stays whole. The one picked grows. */
+.chart-dot {
+  stroke: var(--color-bg);
+  stroke-width: var(--rule);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.chart-dot.is-active {
+  transform: scale(var(--chart-dot-picked));
+}
+
+/* Past forty points the dots would crowd: only the picked one shows. */
+.is-dense .chart-dot:not(.is-active) {
+  display: none;
+}
+
+.chart-line.series-1 {
+  stroke: var(--color-series-1);
+}
+
+.chart-line.series-2 {
+  stroke: var(--color-series-2);
+}
+
+.chart-dot.series-1 {
+  fill: var(--color-series-1);
+}
+
+.chart-dot.series-2 {
+  fill: var(--color-series-2);
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
+  margin-block-start: var(--space-2);
+  font-size: var(--type-16);
+}
+
+.chart-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.chart-key {
+  display: inline-block;
+  width: var(--space-4);
+  height: var(--rule);
+  align-self: center;
+}
+
+.chart-key.series-1 {
+  background-color: var(--color-series-1);
+}
+
+.chart-key.series-2 {
+  background-color: var(--color-series-2);
+}
+
+.spark {
+  width: calc(var(--spark-bar) * 18);
+  height: var(--spark-height);
+  touch-action: pan-y;
+}
+
+.spark-bar {
+  fill: var(--color-series-2);
+}
+
+.spark-bar.is-current {
+  fill: var(--color-series-1);
+}
+
+.spark-bar.is-active {
+  fill: var(--color-text);
+}
+
+.spark-track {
+  fill: var(--color-track);
+}
+
+/* ---- Exercise ----------------------------------------------------------- */
+
+.exercise-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.exercise-head .drawing {
+  flex: none;
+  width: var(--still-size);
+  height: var(--still-size);
+}
+
+.exercise-head .screen-title {
+  margin-block-start: 0;
+}
+
+.rep-records {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-block-start: var(--space-2);
+  font-size: var(--type-30);
+}
+
+.progress-section .sub-heading {
+  margin-block-start: var(--space-4);
+}
+
+.recent-sessions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.recent-session .sub-heading {
+  margin-block-start: 0;
+}
+
+.recent-sets {
+  font-size: var(--type-16);
+}
+
+/* ---- Badges ------------------------------------------------------------- */
+
+.badge-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.badge {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block: var(--space-3);
+  border-bottom: var(--hairline) solid var(--color-hairline);
+}
+
+/* A badge still to earn has its progress line, which already parts the rows. */
+.badge-next {
+  border-bottom: none;
+}
+
+.badge-name {
+  font-weight: var(--weight-strong);
+}
+
+.numbers-text {
+  font-size: var(--type-16);
+}
+
+/* ---- Settings ----------------------------------------------------------- */
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-block: var(--space-5);
+}
+
+.settings-section + .settings-section {
+  border-top: var(--hairline) solid var(--color-hairline);
+}
+
+.settings .screen-title {
+  margin-block-end: 0;
+}
+
+.settings-section .group-name {
+  margin-block-end: 0;
+}
+
+.backup-status {
+  font-weight: var(--weight-strong);
+}
+
+.settings-detail,
+.settings-message:not(:empty) {
+  font-size: var(--type-16);
+}
+
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.about-version {
+  font-weight: var(--weight-strong);
+}
+
+.about-heading {
+  margin-block-start: var(--space-2);
+  color: var(--color-muted);
+  font-size: var(--type-16);
+}
+
+.credit {
+  font-size: var(--type-16);
+}
+
+.credit + .credit {
+  margin-block-start: var(--space-2);
+}
+
+.credit-detail {
+  font-size: var(--type-14);
+}

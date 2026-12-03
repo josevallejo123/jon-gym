@@ -1,0 +1,723 @@
+{
+  "programme": {
+    "id": "block-1",
+    "name": "Block 1",
+    "weeks": 8
+  },
+  "weeklyGoal": 5,
+  "targetSeconds": 3600,
+  "estimateSecondsPerRep": 3,
+  "rests": {
+    "afterWarmupSeconds": 60,
+    "supersetSwitchSeconds": 20,
+    "betweenBlocksSeconds": 120,
+    "addRestSeconds": 15
+  },
+  "warmups": {
+    "ramp3": [
+      {
+        "percent": 40,
+        "reps": 8
+      },
+      {
+        "percent": 60,
+        "reps": 5
+      },
+      {
+        "percent": 80,
+        "reps": 3
+      }
+    ],
+    "ramp1": [
+      {
+        "percent": 70,
+        "reps": 5
+      }
+    ],
+    "easy1": [
+      {
+        "percent": 0,
+        "reps": 5
+      }
+    ]
+  },
+  "plates": [
+    {
+      "pounds": 45,
+      "count": 2
+    },
+    {
+      "pounds": 35,
+      "count": 4
+    },
+    {
+      "pounds": 25,
+      "count": 2
+    },
+    {
+      "pounds": 15,
+      "count": 2
+    },
+    {
+      "pounds": 10,
+      "count": 2
+    }
+  ],
+  "equipment": {
+    "barbell": {
+      "name": "Barbell",
+      "kind": "barbell",
+      "bar": 45
+    },
+    "trap-bar": {
+      "name": "Trap bar",
+      "kind": "barbell",
+      "bar": 40
+    },
+    "landmine": {
+      "name": "Landmine",
+      "kind": "horn"
+    },
+    "cable": {
+      "name": "Cable",
+      "kind": "horn"
+    },
+    "cables-both": {
+      "name": "Both cables",
+      "kind": "pair"
+    },
+    "swing-arm": {
+      "name": "Swing arm",
+      "kind": "horn"
+    },
+    "leg-machine": {
+      "name": "Leg machine",
+      "kind": "horn"
+    },
+    "dumbbells": {
+      "name": "Dumbbells",
+      "kind": "dumbbell",
+      "steps": [
+        5,
+        7.5,
+        10,
+        12.5,
+        15,
+        17.5,
+        20,
+        22.5,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        52.5
+      ]
+    },
+    "pull-up-bar": {
+      "name": "Pull-up bar",
+      "kind": "bodyweight",
+      "added": "dumbbells"
+    },
+    "bodyweight": {
+      "name": "Bodyweight",
+      "kind": "reps"
+    }
+  },
+  "muscles": {
+    "chest": "Chest",
+    "back": "Back",
+    "front-delts": "Front delts",
+    "side-delts": "Side delts",
+    "rear-delts": "Rear delts",
+    "biceps": "Biceps",
+    "triceps": "Triceps",
+    "quads": "Quads",
+    "hamstrings": "Hamstrings",
+    "glutes": "Glutes",
+    "calves": "Calves",
+    "abs": "Abs"
+  },
+  "exercises": {
+    "barbell-bench-press": {
+      "name": "Barbell bench press",
+      "equipment": "barbell",
+      "muscle": "chest",
+      "frames": 3,
+      "still": 1
+    },
+    "barbell-bent-over-row": {
+      "name": "Barbell bent-over row",
+      "equipment": "barbell",
+      "muscle": "back",
+      "frames": 2,
+      "still": 1
+    },
+    "incline-dumbbell-press": {
+      "name": "Incline dumbbell press",
+      "equipment": "dumbbells",
+      "muscle": "chest",
+      "frames": 2,
+      "still": 1
+    },
+    "lat-pulldown": {
+      "name": "Lat pulldown",
+      "equipment": "cable",
+      "muscle": "back",
+      "frames": 2,
+      "still": 1
+    },
+    "dumbbell-curl": {
+      "name": "Dumbbell curl",
+      "equipment": "dumbbells",
+      "muscle": "biceps",
+      "frames": 2,
+      "still": 1
+    },
+    "rope-triceps-pushdown": {
+      "name": "Rope triceps pushdown",
+      "equipment": "cable",
+      "muscle": "triceps",
+      "frames": 2,
+      "still": 1
+    },
+    "swing-arm-lateral-raise": {
+      "name": "Swing-arm lateral raise",
+      "equipment": "swing-arm",
+      "muscle": "side-delts",
+      "frames": 2,
+      "still": 1
+    },
+    "trap-bar-deadlift": {
+      "name": "Trap bar deadlift",
+      "equipment": "trap-bar",
+      "muscle": "quads",
+      "frames": 2,
+      "still": 1
+    },
+    "barbell-split-squat": {
+      "name": "Barbell split squat",
+      "equipment": "barbell",
+      "muscle": "quads",
+      "frames": 2,
+      "still": 1
+    },
+    "leg-extension": {
+      "name": "Leg extension",
+      "equipment": "leg-machine",
+      "muscle": "quads",
+      "frames": 2,
+      "still": 1
+    },
+    "seated-leg-curl": {
+      "name": "Seated leg curl",
+      "equipment": "leg-machine",
+      "muscle": "hamstrings",
+      "frames": 2,
+      "still": 1
+    },
+    "standing-dumbbell-calf-raise": {
+      "name": "Standing dumbbell calf raise",
+      "equipment": "dumbbells",
+      "muscle": "calves",
+      "frames": 2,
+      "still": 1
+    },
+    "ab-wheel-rollout": {
+      "name": "Ab wheel rollout",
+      "equipment": "bodyweight",
+      "muscle": "abs",
+      "frames": 2,
+      "still": 1
+    },
+    "standing-barbell-overhead-press": {
+      "name": "Standing barbell overhead press",
+      "equipment": "barbell",
+      "muscle": "front-delts",
+      "frames": 2,
+      "still": 1
+    },
+    "incline-barbell-bench-press": {
+      "name": "Incline barbell bench press",
+      "equipment": "barbell",
+      "muscle": "chest",
+      "frames": 2,
+      "still": 1
+    },
+    "cable-crossover": {
+      "name": "Cable crossover",
+      "equipment": "cables-both",
+      "muscle": "chest",
+      "frames": 2,
+      "still": 1
+    },
+    "overhead-rope-triceps-extension": {
+      "name": "Overhead rope triceps extension",
+      "equipment": "cable",
+      "muscle": "triceps",
+      "frames": 2,
+      "still": 1
+    },
+    "dumbbell-skull-crusher": {
+      "name": "Dumbbell skull crusher",
+      "equipment": "dumbbells",
+      "muscle": "triceps",
+      "frames": 2,
+      "still": 1
+    },
+    "pull-up": {
+      "name": "Pull-up",
+      "equipment": "pull-up-bar",
+      "muscle": "back",
+      "frames": 2,
+      "still": 1
+    },
+    "landmine-one-arm-row": {
+      "name": "Landmine one-arm row",
+      "equipment": "landmine",
+      "muscle": "back",
+      "frames": 2,
+      "still": 1
+    },
+    "seated-cable-row": {
+      "name": "Seated cable row",
+      "equipment": "cable",
+      "muscle": "back",
+      "frames": 2,
+      "still": 1
+    },
+    "cable-face-pull": {
+      "name": "Cable face pull",
+      "equipment": "cable",
+      "muscle": "rear-delts",
+      "frames": 2,
+      "still": 1
+    },
+    "incline-dumbbell-curl": {
+      "name": "Incline dumbbell curl",
+      "equipment": "dumbbells",
+      "muscle": "biceps",
+      "frames": 2,
+      "still": 1
+    },
+    "hammer-curl": {
+      "name": "Hammer curl",
+      "equipment": "dumbbells",
+      "muscle": "biceps",
+      "frames": 2,
+      "still": 1
+    },
+    "barbell-romanian-deadlift": {
+      "name": "Barbell Romanian deadlift",
+      "equipment": "barbell",
+      "muscle": "hamstrings",
+      "frames": 2,
+      "still": 1
+    },
+    "barbell-hip-thrust": {
+      "name": "Barbell hip thrust",
+      "equipment": "barbell",
+      "muscle": "glutes",
+      "frames": 2,
+      "still": 1
+    },
+    "dumbbell-bulgarian-split-squat": {
+      "name": "Dumbbell Bulgarian split squat",
+      "equipment": "dumbbells",
+      "muscle": "quads",
+      "frames": 2,
+      "still": 1
+    },
+    "single-leg-dumbbell-calf-raise": {
+      "name": "Single-leg dumbbell calf raise",
+      "equipment": "dumbbells",
+      "muscle": "calves",
+      "frames": 2,
+      "still": 1
+    },
+    "hanging-knee-raise": {
+      "name": "Hanging knee raise",
+      "equipment": "bodyweight",
+      "muscle": "abs",
+      "frames": 2,
+      "still": 1
+    }
+  },
+  "days": [
+    {
+      "id": "upper",
+      "name": "Upper",
+      "blocks": [
+        {
+          "kind": "main",
+          "exercise": "barbell-bench-press",
+          "sets": 4,
+          "reps": [
+            6,
+            10
+          ],
+          "restSeconds": 150,
+          "warmup": "ramp3"
+        },
+        {
+          "kind": "main",
+          "exercise": "barbell-bent-over-row",
+          "sets": 4,
+          "reps": [
+            6,
+            10
+          ],
+          "restSeconds": 120,
+          "warmup": "ramp1"
+        },
+        {
+          "kind": "superset",
+          "rounds": 3,
+          "restSeconds": 90,
+          "slots": [
+            {
+              "exercise": "incline-dumbbell-press",
+              "reps": [
+                10,
+                12
+              ]
+            },
+            {
+              "exercise": "lat-pulldown",
+              "reps": [
+                10,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "superset",
+          "rounds": 3,
+          "restSeconds": 90,
+          "slots": [
+            {
+              "exercise": "dumbbell-curl",
+              "reps": [
+                10,
+                12
+              ]
+            },
+            {
+              "exercise": "rope-triceps-pushdown",
+              "reps": [
+                10,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "finisher",
+          "exercise": "swing-arm-lateral-raise",
+          "sets": 3,
+          "reps": [
+            12,
+            20
+          ],
+          "restSeconds": 60
+        }
+      ]
+    },
+    {
+      "id": "lower",
+      "name": "Lower",
+      "blocks": [
+        {
+          "kind": "main",
+          "exercise": "trap-bar-deadlift",
+          "sets": 4,
+          "reps": [
+            6,
+            10
+          ],
+          "restSeconds": 150,
+          "warmup": "ramp3"
+        },
+        {
+          "kind": "main",
+          "exercise": "barbell-split-squat",
+          "sets": 3,
+          "reps": [
+            8,
+            10
+          ],
+          "restSeconds": 120,
+          "warmup": "ramp1",
+          "each": "side"
+        },
+        {
+          "kind": "superset",
+          "rounds": 3,
+          "restSeconds": 90,
+          "slots": [
+            {
+              "exercise": "leg-extension",
+              "reps": [
+                12,
+                15
+              ]
+            },
+            {
+              "exercise": "seated-leg-curl",
+              "reps": [
+                10,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "superset",
+          "rounds": 3,
+          "restSeconds": 90,
+          "slots": [
+            {
+              "exercise": "standing-dumbbell-calf-raise",
+              "reps": [
+                12,
+                15
+              ]
+            },
+            {
+              "exercise": "ab-wheel-rollout",
+              "reps": [
+                8,
+                12
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "push",
+      "name": "Push",
+      "blocks": [
+        {
+          "kind": "main",
+          "exercise": "standing-barbell-overhead-press",
+          "sets": 4,
+          "reps": [
+            6,
+            10
+          ],
+          "restSeconds": 150,
+          "warmup": "ramp3"
+        },
+        {
+          "kind": "main",
+          "exercise": "incline-barbell-bench-press",
+          "sets": 3,
+          "reps": [
+            6,
+            10
+          ],
+          "restSeconds": 120,
+          "warmup": "ramp1"
+        },
+        {
+          "kind": "superset",
+          "rounds": 3,
+          "restSeconds": 90,
+          "slots": [
+            {
+              "exercise": "cable-crossover",
+              "reps": [
+                12,
+                15
+              ]
+            },
+            {
+              "exercise": "swing-arm-lateral-raise",
+              "reps": [
+                12,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "superset",
+          "rounds": 3,
+          "restSeconds": 90,
+          "slots": [
+            {
+              "exercise": "overhead-rope-triceps-extension",
+              "reps": [
+                10,
+                15
+              ]
+            },
+            {
+              "exercise": "dumbbell-skull-crusher",
+              "reps": [
+                10,
+                12
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pull",
+      "name": "Pull",
+      "blocks": [
+        {
+          "kind": "main",
+          "exercise": "pull-up",
+          "sets": 4,
+          "reps": [
+            6,
+            10
+          ],
+          "restSeconds": 150,
+          "warmup": "easy1"
+        },
+        {
+          "kind": "main",
+          "exercise": "landmine-one-arm-row",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "restSeconds": 120,
+          "warmup": "ramp1",
+          "each": "side"
+        },
+        {
+          "kind": "superset",
+          "rounds": 3,
+          "restSeconds": 90,
+          "slots": [
+            {
+              "exercise": "seated-cable-row",
+              "reps": [
+                10,
+                12
+              ]
+            },
+            {
+              "exercise": "cable-face-pull",
+              "reps": [
+                12,
+                15
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "superset",
+          "rounds": 3,
+          "restSeconds": 90,
+          "slots": [
+            {
+              "exercise": "incline-dumbbell-curl",
+              "reps": [
+                10,
+                12
+              ]
+            },
+            {
+              "exercise": "swing-arm-lateral-raise",
+              "reps": [
+                12,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "finisher",
+          "exercise": "hammer-curl",
+          "sets": 3,
+          "reps": [
+            10,
+            12
+          ],
+          "restSeconds": 60
+        }
+      ]
+    },
+    {
+      "id": "legs",
+      "name": "Legs",
+      "blocks": [
+        {
+          "kind": "main",
+          "exercise": "barbell-romanian-deadlift",
+          "sets": 4,
+          "reps": [
+            6,
+            10
+          ],
+          "restSeconds": 150,
+          "warmup": "ramp3"
+        },
+        {
+          "kind": "main",
+          "exercise": "barbell-hip-thrust",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "restSeconds": 120,
+          "warmup": "ramp1"
+        },
+        {
+          "kind": "superset",
+          "rounds": 3,
+          "restSeconds": 90,
+          "slots": [
+            {
+              "exercise": "dumbbell-bulgarian-split-squat",
+              "reps": [
+                8,
+                12
+              ],
+              "each": "side"
+            },
+            {
+              "exercise": "seated-leg-curl",
+              "reps": [
+                10,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "superset",
+          "rounds": 3,
+          "restSeconds": 90,
+          "slots": [
+            {
+              "exercise": "single-leg-dumbbell-calf-raise",
+              "reps": [
+                10,
+                15
+              ],
+              "each": "side"
+            },
+            {
+              "exercise": "hanging-knee-raise",
+              "reps": [
+                10,
+                15
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

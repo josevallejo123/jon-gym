@@ -1,0 +1,58 @@
+{
+  "style": { "lineWeight": 4, "margin": 14, "gridPerUnit": 4, "tolerance": 0.1, "minSpeck": 1.5 },
+  "sources": {
+    "workout-guide": {
+      "work": "Workout Guide",
+      "author": "Bryl Lim",
+      "url": "https://github.com/bryllim/workout-guide",
+      "commit": "aac599224bb9780305239607ef98540b7e0ce389",
+      "licence": "CC BY-SA 4.0",
+      "folder": "workout-guide",
+      "file": "packages/workout-guide/assets/{slug}/frame-{frame}.svg",
+      "format": "white-path",
+      "fillRule": "evenodd"
+    },
+    "everkinetic": {
+      "work": "Everkinetic",
+      "author": "Everkinetic",
+      "url": "https://github.com/everkinetic/data",
+      "commit": "446bb9a3d0c3beb6b84f7c9d77dfc8af707a2ab6",
+      "licence": "CC BY-SA 4.0",
+      "folder": "everkinetic",
+      "file": "dist/svg/{slug}-{frame}.svg",
+      "format": "dark-group",
+      "fillRule": "nonzero"
+    }
+  },
+  "exercises": {
+    "barbell-bench-press": { "source": "everkinetic", "slug": "0042", "frames": ["tension", "relaxation"], "still": 1, "note": "Right movement, flat bench. Start with the bar pressed up, finish lowered to the chest." },
+    "barbell-bent-over-row": { "source": "everkinetic", "slug": "0026", "frames": ["relaxation", "tension"], "still": 2, "note": "Near match accepted by the brief: drawn underhand (he may row overhand). Start with the bar hanging, finish pulled to the waist." },
+    "incline-dumbbell-press": { "source": "everkinetic", "slug": "0080", "frames": ["relaxation", "tension"], "still": 2, "note": "Right movement. Start with the dumbbells at the chest, finish pressed up." },
+    "lat-pulldown": { "source": "workout-guide", "slug": "wide-grip-lat-pulldown", "frames": [{ "from": 1, "erase": [[297, 250, 349, 250, 349, 410, 297, 410, 297, 350, 304, 350, 304, 316, 297, 316]] }, { "from": 2, "close": 1.6, "smooth": 0.5, "grow": -0.9, "erase": [[297, 250, 349, 250, 349, 410, 297, 410, 297, 350, 304, 350, 304, 316, 297, 316]] }], "still": 1, "note": "Right movement, drawn on a pulldown station with a seat; the workouts use the high pulley of a rack. Start bar at head height, finish pulled lower. The weight stack is erased from both frames (it stayed speckled in frame 2). Source frame 2 was a double-line trace, joined. Source frame 3 (arms straight) dropped: too thin and broken to redraw cleanly." },
+    "dumbbell-curl": { "source": "everkinetic", "slug": "0224", "frames": ["relaxation", "tension"], "still": 2, "note": "Right movement. Start arms down, finish curled." },
+    "rope-triceps-pushdown": { "source": "workout-guide", "slug": "rope-tricep-pushdown", "frames": [3, { "from": 1, "shift": [-4, 18] }], "still": 2, "note": "Right movement. Start hands at the chest, finish pressed down. Source frame 2 dropped: drawn very heavy, blotched when thinned." },
+    "swing-arm-lateral-raise": { "source": "workout-guide", "slug": "lateral-raise", "frames": [3, { "from": 1, "shift": [-2, 15] }], "still": 2, "note": "Near match accepted by the brief: drawn with dumbbells; he raises the swing arm. Chosen over the Workout Guide machine-lateral-raise, a seated weight-stack machine whose start frame is a traced outline that would not clean up. Start arms down, finish arms out. Source frame 2 dropped: drawn very heavy, blotched when thinned." },
+    "trap-bar-deadlift": { "source": "workout-guide", "slug": "trap-bar-deadlift", "frames": [{ "from": 1, "shift": [0, 45] }, { "from": 3, "open": 1, "smooth": 0.5 }], "still": 2, "note": "Right movement. Start at the bottom, finish standing. Source frame 3 has a faint outline traced around every line, removed with \"open\". Frame 1 is moved down so the feet stay on one floor line. Source frame 2 dropped: a thin double-line trace of a half-way pose." },
+    "barbell-split-squat": { "source": "workout-guide", "slug": "split-squat", "frames": [3, { "from": 2, "shift": [1, 13] }, { "from": 1, "shift": [-15, 42] }], "still": 3, "note": "Near match accepted by the brief: drawn with dumbbells; he holds a barbell. Both feet on the floor, not a Bulgarian split squat. Start tall in the split stance, finish at the bottom. All three source frames used." },
+    "leg-extension": { "source": "workout-guide", "slug": "leg-extension", "frames": [3, { "from": 2, "erase": [[172, 429.5, 236, 429.5, 238, 396, 268, 396, 268, 376, 335, 376, 335, 480, 172, 480]] }, { "from": 1, "scale": 1.1, "erase": [[175, 402, 226, 400, 230, 391, 240, 386, 250, 381, 262, 376, 270, 366, 285, 344, 335, 344, 335, 465, 175, 465]] }], "still": 3, "note": "Right movement. Start legs down, finish extended. The machine base and floor lines are erased from source frames 2 and 1 because frame 3 has none; frame 1 is enlarged 10% to match the others." },
+    "seated-leg-curl": { "source": "workout-guide", "slug": "seated-leg-curl", "frames": [{ "from": 2, "close": 1.5, "smooth": 0.5, "grow": -1.3 }, 3], "still": 2, "note": "Right movement. Start legs out, finish curled under. Source frame 2 drew the seat and rails as double lines, joined, then thinned by hand to match frame 3. Source frame 1 dropped: a smaller figure." },
+    "standing-dumbbell-calf-raise": { "source": "workout-guide", "slug": "calf-raise", "frames": [{ "from": 3, "close": 1.2, "smooth": 0.5 }, 1], "still": 2, "note": "Near match accepted by the brief: drawn without dumbbells, holding a frame. Start heels down, finish on the toes; the movement is small. Source frame 3 was a double-line trace, joined. Source frame 2 dropped: between the two." },
+    "ab-wheel-rollout": { "source": "everkinetic", "slug": "0286", "frames": ["relaxation", { "from": "tension", "erase": [[68, 203, 132, 203, 132, 252, 68, 252]], "paste": [{ "from": "relaxation", "keep": [[188, 163, 250, 163, 250, 236, 188, 236]], "rotate": 37.8, "shift": [-163.5, 49.1] }] }], "still": 2, "note": "Near match: rolled out on the knees with a barbell as the roller. Neither set has an ab wheel rollout drawn twice the same way: the Workout Guide ab-wheel frames are two different drawings, one kneeling with a wheel and two of a standing barbell rollout. The source cuts off the near plate in the finish frame, so the plate from the start frame is turned to the bar and pasted in. Start kneeling, finish stretched out." },
+    "standing-barbell-overhead-press": { "source": "workout-guide", "slug": "overhead-press", "frames": [{ "from": 3, "grow": 0.55, "shift": [0, 13] }, 1], "still": 1, "note": "Right movement. Start with the bar at the shoulders, finish overhead. Source frame 3 is a thinner trace, grown by hand to match frame 1 and moved so the feet stay on one floor line. Source frame 2 dropped: drawn heavy, nearly the same pose as frame 1." },
+    "incline-barbell-bench-press": { "source": "everkinetic", "slug": "0043", "frames": ["tension", "relaxation"], "still": 1, "note": "Right movement. Start with the bar pressed up, finish lowered to the chest." },
+    "cable-crossover": { "source": "everkinetic", "slug": "0048", "frames": ["relaxation", "tension"], "still": 2, "note": "Right movement. Start arms out, finish with the hands together. No weight stack is drawn." },
+    "overhead-rope-triceps-extension": { "source": "workout-guide", "slug": "overhead-tricep-extension", "frames": [{ "from": 1, "erase": [[296, 0, 512, 0, 512, 512, 284, 512, 284, 420, 296, 420]] }, { "from": 2, "close": 0.8, "smooth": 0.6, "erase": [[296, 0, 512, 0, 512, 512, 284, 512, 284, 420, 296, 420]] }], "still": 1, "note": "Right movement. The weight-stack machine is erased; the cable is kept. The two usable frames are close together, so the loop shows only the first part of the extension. Source frame 3 (arms straight) dropped: a rough trace that stayed blotchy after clean-up." },
+    "dumbbell-skull-crusher": { "source": "workout-guide", "slug": "dumbbell-skull-crusher", "frames": [1, { "from": 3, "shift": [-1, -15] }], "still": 1, "note": "Right movement. Start arms straight, finish lowered beside the head. Source frame 2 dropped: drawn very heavy, blotched when thinned." },
+    "pull-up": { "source": "everkinetic", "slug": "0087", "frames": ["relaxation", "tension"], "still": 2, "note": "Right movement. Start hanging, finish with the chin over the bar." },
+    "landmine-one-arm-row": { "source": "workout-guide", "slug": "meadows-row", "frames": [{ "from": 3, "close": 1.2, "smooth": 1.4, "shift": [1, -13] }, 1], "still": 2, "note": "Right movement: the bar itself is gripped, as drawn. Start bar down, finish pulled up. Source frame 3 was a double-line trace, joined and smoothed. Source frame 2 dropped: rough." },
+    "seated-cable-row": { "source": "workout-guide", "slug": "seated-row", "frames": [3, 2, { "from": 1, "scale": 1.1 }], "still": 3, "note": "Right movement: sitting low at a low pulley. Start arms out, finish pulled in. All three source frames used; frame 1 is enlarged 10% to match the others." },
+    "cable-face-pull": { "source": "workout-guide", "slug": "face-pull", "frames": [{ "from": 2, "close": 2, "smooth": 1, "shift": [15, -1], "erase": [[336, 0, 512, 0, 512, 512, 336, 512]] }, { "from": 1, "erase": [[336, 0, 512, 0, 512, 512, 336, 512]] }], "still": 2, "note": "Right movement. Start arms out, finish pulled to the face. The weight-stack machine is erased from both frames; the cable is kept. Source frame 2 was a thin double-line trace, joined and smoothed. Source frame 3 dropped: rough." },
+    "incline-dumbbell-curl": { "source": "everkinetic", "slug": "0214", "frames": ["relaxation", "tension"], "still": 2, "note": "Right movement. Start arms down, finish curled." },
+    "hammer-curl": { "source": "everkinetic", "slug": "0227", "frames": ["relaxation", "tension"], "still": 2, "note": "Right movement, thumbs up. Start arms down, finish curled." },
+    "barbell-romanian-deadlift": { "source": "everkinetic", "slug": "0118", "frames": ["tension", "relaxation"], "still": 2, "note": "Right movement. Start standing, finish hinged." },
+    "barbell-hip-thrust": { "source": "workout-guide", "slug": "hip-thrust", "frames": [3, { "from": 2, "close": 1.6, "shift": [5, -16] }, { "from": 1, "shift": [13, -3] }], "still": 3, "note": "Right movement. Start hips down, finish hips up. Source frame 2 was a double-line trace, joined into single lines." },
+    "dumbbell-bulgarian-split-squat": { "source": "workout-guide", "slug": "bulgarian-split-squat", "frames": [2, { "from": 1, "shift": [0, 20] }], "still": 2, "note": "Right movement, rear foot on the bench. Start partway down, finish at the bottom; the loop is a small drop. Frame 2 is moved so the bench and front foot stay in place. Source frame 3 (standing tall) dropped: it has a faint outline traced around every line, and once removed its lines stayed heavier and rougher than the other two." },
+    "single-leg-dumbbell-calf-raise": { "source": "workout-guide", "slug": "calf-raise", "frames": [{ "from": 3, "close": 1.2, "smooth": 0.5 }, 1], "still": 2, "note": "Near match accepted by the brief: the same drawing as the standing dumbbell calf raise, on both feet, without dumbbells, holding a frame. Start heels down, finish on the toes. Source frame 3 was a double-line trace, joined. Source frame 2 dropped: between the two." },
+    "hanging-knee-raise": { "source": "workout-guide", "slug": "hanging-knee-raise", "frames": [{ "from": 2, "close": 1.5, "smooth": 0.5 }, 1], "still": 2, "note": "Right movement. Start hanging, finish knees up. Source frame 2 drew the posts as double lines, joined. Source frame 3 (legs straight) dropped: a faint outline is traced around every line and its lines broke when it was removed." }
+  }
+}

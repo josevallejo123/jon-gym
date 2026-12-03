@@ -1,0 +1,36 @@
+# Jon Gym: written before any git command, so private files can never be staged.
+# Keep this file when the app's files are copied in. Do not replace it with
+# another project's ignore file.
+
+# Local only: these never go to a public repository.
+reference/
+BRIEF.md
+JON-GYM-BRIEF.md
+PROMPTS*
+handoffs/
+INSTALL.md
+.claude/
+
+# No photos or video in the app. Anything of that kind here is personal.
+# (An app's own icons and launch images are PNG, the only image type allowed.)
+*.jpg
+*.jpeg
+*.heic
+*.heif
+*.webp
+*.gif
+*.tif
+*.tiff
+*.dng
+*.mov
+*.mp4
+*.m4v
+*.avi
+
+# Tooling
+node_modules/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+Thumbs.db

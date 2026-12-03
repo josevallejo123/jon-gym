@@ -1,0 +1,267 @@
+/* The player: one set at a time, and the rest between sets. The target and
+   the countdown are the loud things, sized to read with the phone propped a
+   couple of metres away. */
+
+.player-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--tap-min);
+}
+
+.total {
+  font-size: var(--total-size);
+  white-space: nowrap;
+}
+
+/* Three controls, each a full tap target: the icons inside them are spaced
+   by the targets themselves. */
+.player-tools {
+  display: flex;
+  margin-right: calc(var(--space-3) * -1);
+}
+
+.total-progress {
+  margin-top: var(--space-2);
+}
+
+/* The stage takes the height the bar and the buttons leave, and never less
+   than its content needs. */
+.stage {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  padding-top: var(--stage-gap);
+  transition: opacity var(--duration-quick) var(--ease-out);
+}
+
+.stage-content {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  animation: screen-in var(--duration-screen) var(--ease-out) both;
+}
+
+.player[data-paused] .stage {
+  opacity: var(--dim-opacity);
+}
+
+.player[data-paused] .drawing-frame {
+  animation-play-state: paused;
+}
+
+/* While paused there is one way on, Resume, so the pause control steps aside. */
+.player[data-paused] .pause-tool {
+  visibility: hidden;
+}
+
+/* A set: the drawing takes whatever height is left over, on the left margin
+   with the words under it. */
+.set-drawing {
+  flex: 1 1 0;
+  min-height: var(--player-drawing-min);
+  aspect-ratio: auto;
+}
+
+.set-drawing .drawing-frame,
+.next .drawing-frame {
+  -webkit-mask-position: left center;
+  mask-position: left center;
+}
+
+.set-name {
+  margin-top: var(--stage-gap);
+  font-size: var(--player-name-size);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+/* Which set this is has to carry across the room too. */
+.set-label {
+  margin-top: var(--space-1);
+  color: var(--color-muted);
+  font-size: var(--type-24);
+  line-height: var(--leading-heading);
+}
+
+.set-note {
+  margin-top: var(--space-1);
+  color: var(--color-muted);
+  font-size: var(--type-18);
+  animation: note-out var(--duration-screen) var(--ease-out) var(--delay-note-fade) forwards;
+}
+
+@keyframes note-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.set-target {
+  margin-top: var(--space-4);
+}
+
+/* The target: "185 × 8", with the reps' words ("each side", "reps") small
+   beside it. */
+.target {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-3);
+  font-size: var(--target-size);
+  white-space: nowrap;
+}
+
+.target-times {
+  color: var(--color-muted);
+  font-size: var(--type-48);
+}
+
+.target-small {
+  font-size: var(--next-target-size);
+}
+
+.target-small .target-times {
+  font-size: var(--type-24);
+}
+
+.target-words {
+  color: var(--color-muted);
+  font-family: var(--font-text);
+  font-size: var(--type-24);
+  font-weight: var(--weight-regular);
+  letter-spacing: normal;
+}
+
+.target-small .target-words {
+  font-size: var(--type-18);
+}
+
+.loading {
+  margin-top: var(--space-2);
+  font-size: var(--type-21);
+  line-height: var(--leading-heading);
+}
+
+.target-small + .loading,
+.next-target .loading {
+  margin-top: var(--space-1);
+  color: var(--color-muted);
+  font-size: var(--type-18);
+}
+
+.last-time {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-3);
+  margin-top: var(--space-2);
+  color: var(--color-muted);
+  font-size: var(--type-18);
+}
+
+.up-mark {
+  font-weight: var(--weight-strong);
+}
+
+/* A rest: the countdown at the top, what comes next at the bottom. */
+.rest-kind {
+  font-size: var(--type-24);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-heading);
+}
+
+.countdown {
+  margin-top: var(--space-2);
+  font-size: var(--countdown-size);
+  white-space: nowrap;
+}
+
+.rest-progress {
+  margin-top: var(--space-4);
+}
+
+.record-line {
+  margin-top: var(--space-4);
+  font-size: var(--type-24);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-heading);
+}
+
+.next {
+  margin-top: auto;
+  padding-top: var(--stage-gap);
+}
+
+.next-word {
+  font-size: var(--type-18);
+}
+
+.next-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.next-row .drawing {
+  width: var(--next-drawing-size);
+}
+
+.next-words {
+  min-width: 0;
+}
+
+.next-name {
+  font-size: var(--player-name-size);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+.next-label {
+  margin-top: var(--space-1);
+  font-size: var(--type-18);
+  line-height: var(--leading-heading);
+}
+
+.next-target {
+  margin-top: var(--space-3);
+}
+
+/* The bottom row, in thumb reach. It is as tall as its tallest button
+   whatever it holds, so nothing above it moves when the buttons change. */
+.player-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: calc(var(--control-height) + var(--stage-gap));
+  padding-top: var(--stage-gap);
+}
+
+.player-actions .button-main {
+  flex-grow: 2;
+}
+
+/* The stage only dims a little, so this word is what says it is paused. */
+.paused-word {
+  flex: none;
+  min-width: var(--tap-min);
+  font-size: var(--type-21);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    transition: none;
+  }
+
+  .stage-content {
+    animation: none;
+  }
+
+  /* The note still leaves after its time, at once instead of fading. */
+  .set-note {
+    animation-timing-function: step-end;
+  }
+}
