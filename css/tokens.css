@@ -1,0 +1,157 @@
+/* Every colour, size and duration in the app is named here. Other stylesheets
+   use these names and never a raw value (tests/logic/tokens.test.mjs checks).
+   tools/app/render-icons.mjs reads --color-bg and --color-action from this
+   file, so the Home Screen icon always matches. */
+
+:root {
+  /* Colour: "Iron". Graphite, the rack's red for action only, gold for
+     rewards only (never on a button), warm off-white text. */
+  --color-bg: #141517;
+  --color-surface: #1d1f22;
+  --color-surface-pressed: #282b2f;
+  --color-hairline: #33363b;
+  --color-track: #2a2d31;
+  --color-text: #ece8e1;
+  --color-muted: #a8a49d;
+  --color-action: #c0392e;
+  --color-action-pressed: #c83c30;
+  --color-on-action: #fffaf4;
+  --color-reward: #d8a83a;
+  --color-drawing: #ddd8cf;
+  --color-icon: #ece8e1;
+  --color-scrim: rgb(8 9 10 / 0.72);
+  /* The lines of a chart: neutral inks, so neither accent is spent on data.
+     The first reads as the text does; the second is a step darker. */
+  --color-series-1: #ece8e1;
+  --color-series-2: #8a867f;
+
+  /* Type: Big Shoulders Display for the numbers that carry the look (the
+     target, the countdown, the level), Barlow for everything else. Sizes
+     follow the classic typographic scale. */
+  --font-numbers: "Big Shoulders Display", "Barlow", sans-serif;
+  --font-text: "Barlow", "Helvetica Neue", sans-serif;
+
+  --type-14: 0.875rem;
+  --type-16: 1rem;
+  --type-18: 1.125rem;
+  --type-21: 1.3125rem;
+  --type-24: 1.5rem;
+  --type-30: 1.875rem;
+  --type-36: 2.25rem;
+  --type-48: 3rem;
+  --type-60: 3.75rem;
+  --type-72: 4.5rem;
+  --type-96: 6rem;
+  --type-120: 7.5rem;
+  --type-144: 9rem;
+
+  --weight-regular: 400;
+  --weight-strong: 600;
+  --weight-numbers: 800;
+  --leading-numbers: 0.86;
+  --leading-tight: 1.08;
+  --leading-heading: 1.15;
+  --leading-body: 1.4;
+  --tracking-numbers: 0.01em;
+  /* The small capitals of section headings. */
+  --tracking-caps: 0.06em;
+  /* The width of one digit of a running clock, so times never shift. The
+     number face has proportional digits; this is its widest. */
+  --digit-width: 0.49em;
+
+  /* Space: one scale, used for every gap, inset and margin. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  --gutter: var(--space-5);
+  --content-max: 30rem;
+
+  /* Controls */
+  --tap-min: 2.75rem;
+  --control-height: 3.75rem;
+  --control-height-quiet: 3.25rem;
+  --radius-control: 0.375rem;
+  --radius-sheet: 1rem;
+  --radius-focus: 0.375rem;
+  --hairline: 1px;
+  --rule: 2px;
+  --progress-height: 3px;
+  --bar-height: 6px;
+  --focus-ring: 2px;
+  --icon-size: 1.5rem;
+  --icon-stroke: 1.75;
+  --press-scale: 0.97;
+  /* How far the stage dims while paused. Muted text must still read through
+     it (tests/logic/tokens.test.mjs works the contrast out). */
+  --dim-opacity: 0.8;
+  --sheet-clearance: var(--space-8);
+  --mark-size: 0.75rem;
+  --week-mark-height: 0.5rem;
+  --chip-min: 4rem;
+
+  /* Charts: drawn in SVG by the app's own code (js/ui/chart.js). */
+  --chart-line: 2px;
+  /* How much the picked dot grows (the dots are drawn at a radius of 4). */
+  --chart-dot-picked: 1.5;
+  --spark-height: 1.5rem;
+  --spark-bar: 0.375rem;
+  --calendar-cell: 1.75rem;
+
+  /* Drawings */
+  --still-size: 3.5rem;
+  --next-drawing-size: 7rem;
+  --player-drawing-min: 8rem;
+
+  /* Motion: short and calm. Nothing bounces. */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --duration-press: 90ms;
+  --duration-quick: 160ms;
+  --duration-screen: 220ms;
+  --duration-progress: 250ms;
+  --duration-loop-beat: 850ms;
+  /* The Finish screen's one piece of gold motion, when something was earned:
+     the XP bar fills in after a short wait. */
+  --duration-reward: 700ms;
+  --delay-reward: 200ms;
+  --delay-note-fade: 8s;
+  --screen-shift: 0.5rem;
+
+  /* Sizes that depend on how tall the phone is. */
+  --title-size: var(--type-36);
+  --player-name-size: var(--type-30);
+  --target-size: var(--type-120);
+  --countdown-size: var(--type-144);
+  --level-size: var(--type-96);
+  --next-target-size: var(--type-48);
+  --stage-gap: var(--space-5);
+  --total-size: var(--type-24);
+}
+
+/* Narrow phones (iPhone SE, 375 px wide): the total time one step down, so
+   that past an hour it still fits beside the controls of the top bar. */
+@media (max-width: 380px) {
+  :root {
+    --total-size: var(--type-21);
+  }
+}
+
+/* Short phones (iPhone SE, 667 px tall): the same scale, one step down. */
+@media (max-height: 700px) {
+  :root {
+    --title-size: var(--type-30);
+    --player-name-size: var(--type-24);
+    --target-size: var(--type-96);
+    --countdown-size: var(--type-120);
+    --level-size: var(--type-72);
+    --next-target-size: var(--type-36);
+    --stage-gap: var(--space-4);
+    --next-drawing-size: 5rem;
+    --player-drawing-min: 5.5rem;
+  }
+}
