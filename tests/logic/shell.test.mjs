@@ -75,6 +75,16 @@ test("the head carries what an iPhone Home Screen web app needs", () => {
   }
 });
 
+// With viewport-fit=cover the page runs under the notch and the home
+// indicator, so every screen keeps clear of all four edges, and a sheet of
+// the sides and the bottom it opens from.
+test("screens and sheets keep clear of the notch and the home indicator", () => {
+  const rule = (file, selector) => code(`css/${file}`).match(new RegExp(`(?:^|\\n)${selector.replace(".", "\\.")} \\{([^}]*)\\}`))?.[1] ?? "";
+  const insets = (block) => ["top", "right", "bottom", "left"].filter((edge) => block.includes(`env(safe-area-inset-${edge})`));
+  assert.deepEqual(insets(rule("base.css", ".screen")), ["top", "right", "bottom", "left"]);
+  assert.deepEqual(insets(rule("controls.css", ".sheet")), ["top", "right", "bottom", "left"]);
+});
+
 test("pinch zoom is left on", () => {
   assert.doesNotMatch(html, /user-scalable|maximum-scale/);
 });
