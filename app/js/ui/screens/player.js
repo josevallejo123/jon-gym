@@ -10,6 +10,7 @@ import { button, confirmSheet, el, fill, iconButton, liveTime, progressLine } fr
 import { loopingDrawing, stillDrawing } from "../drawing.js";
 import { lastTimeLine, targetLines } from "../target.js";
 import { adjustSheet } from "./adjust.js";
+import { historySheet } from "./history.js";
 import { planSheet } from "./plan.js";
 import { weighInSheet } from "./weigh-in.js";
 
@@ -63,14 +64,15 @@ function restStage({ data, engine, view }) {
   return { content, setCountdown: liveTime(countdown), setProgress: progress.set };
 }
 
-export function playerScreen({ data, engine, session, wakeLock }) {
+export function playerScreen({ data, engine, session, wakeLock, loadLog }) {
   const elapsed = el("span", { class: "elapsed numbers" });
   const setElapsed = liveTime(elapsed);
   const totalProgress = progressLine("total-progress", PROGRESS_STEP);
   // Carrying on is the main action, so a slip onto the close control followed
   // by a habitual tap ends nothing.
   const end = confirmSheet({ question: COPY.endQuestion, detail: COPY.endDetail, action: COPY.endWorkout, onAction: () => session.end(), stay: COPY.continueWorkout });
-  const plan = planSheet(data);
+  const history = historySheet({ data, engine, loadLog });
+  const plan = planSheet(data, { onHistory: () => history.show(session.view()?.dayId) });
   const adjust = adjustSheet({ data, engine, onSave: (entry) => session.log(entry) });
   const bodyweight = weighInSheet({
     onSave: (pounds) => session.answerBodyweight(pounds),
@@ -99,6 +101,7 @@ export function playerScreen({ data, engine, session, wakeLock }) {
     actions,
     end,
     plan.element,
+    history.element,
     adjust.element,
     bodyweight.element,
   );

@@ -85,7 +85,7 @@ export function exercise(data, log, exerciseId) {
     addSessionToBest(own, kind, session, bodyweight, exerciseId);
     addSessionToBest(all, kind, session, bodyweight, exerciseId);
     if (own.top) points.push({ at: session.startedAt, ...own.top });
-    sessions.push({ at: session.startedAt, sets: sets.map((s) => ({ lines: s.lines.map((l) => ({ weight: l.weight, reps: l.reps })) })) });
+    sessions.push({ at: session.startedAt, sets: sets.map((s) => ({ set: s.set, extra: s.extra === true, lines: s.lines.map((l) => ({ weight: l.weight, reps: l.reps })) })) });
   }
   const any = all.repsAt.size > 0;
   return {

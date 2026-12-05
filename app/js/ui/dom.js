@@ -53,7 +53,7 @@ const ICON_PATHS = {
   forward: ["M9 5l7 7-7 7"],
 };
 
-const icon = (name) =>
+export const icon = (name) =>
   svg(
     "icon",
     "0 0 24 24",

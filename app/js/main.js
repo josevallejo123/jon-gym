@@ -15,6 +15,7 @@ import { badgesScreen } from "./ui/screens/badges.js";
 import { exerciseScreen } from "./ui/screens/exercise.js";
 import { failedScreen } from "./ui/screens/failed.js";
 import { finishScreen } from "./ui/screens/finish.js";
+import { historiesOf, historyScreen } from "./ui/screens/history.js";
 import { dayScreen, daysScreen, homeScreen } from "./ui/screens/lists.js";
 import { playerScreen } from "./ui/screens/player.js";
 import { progressScreen } from "./ui/screens/progress.js";
@@ -139,7 +140,7 @@ function start(data) {
   function showPlayer() {
     if (location.hash !== WORKOUT) history.replaceState({ depth }, "", WORKOUT);
     if (onPlayer) return;
-    const player = playerScreen({ data, engine, session, wakeLock });
+    const player = playerScreen({ data, engine, session, wakeLock, loadLog: () => logStore.load() });
     show("player", player.element, player.leave, player.enter);
   }
 
@@ -156,11 +157,14 @@ function start(data) {
     const nextDayId = () => engine.nextDay(data, log);
     const { section, id } = readAddress(location.hash);
     const day = section === "day" && findDay(data, id);
+    const historyDay = section === "history" && findDay(data, id);
 
     if (location.hash === DONE && finished) {
       show("finish", finishScreen({ data, ...finished, goHome: () => replace(HOME) }), () => (finished = null));
     } else if (day) {
       show("day", dayScreen({ data, day, plan: engine.plan(data, log, day.id), goBack, onStart: startDay }));
+    } else if (historyDay) {
+      show("history", historyScreen({ data, day: historyDay, histories: historiesOf(engine, data, log, historyDay), goBack }));
     } else if (section === "days") {
       show("days", daysScreen({ data, nextDayId: nextDayId(), goBack }));
     } else if (section === "progress") {

@@ -1,5 +1,5 @@
 {
-  "build": "0f707f75210e",
+  "build": "744bb44b63ac",
   "files": [
     "art/LICENSE.md",
     "art/app-icon.svg",
@@ -106,6 +106,7 @@
     "js/platform/updates.js",
     "js/platform/wake-lock.js",
     "js/ui/chart.js",
+    "js/ui/compare.js",
     "js/ui/copy-progress.js",
     "js/ui/copy.js",
     "js/ui/dom.js",
@@ -117,6 +118,7 @@
     "js/ui/screens/exercise.js",
     "js/ui/screens/failed.js",
     "js/ui/screens/finish.js",
+    "js/ui/screens/history.js",
     "js/ui/screens/lists.js",
     "js/ui/screens/plan.js",
     "js/ui/screens/player.js",

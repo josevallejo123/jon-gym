@@ -90,8 +90,8 @@ test("exercise: points per session, records, and sessions newest first", () => {
   assert.equal(e.records.e1rm, 185 * (1 + 9 / 30));
   assert.deepEqual(e.records.reps, [{ weight: 195, reps: 6, at: MONDAY + 7 * DAY }, { weight: 185, reps: 9, at: MONDAY + 7 * DAY }]);
   assert.deepEqual(e.sessions, [
-    { at: MONDAY + 7 * DAY, sets: [{ lines: [{ weight: 195, reps: 6 }] }, { lines: [{ weight: 185, reps: 9 }] }] },
-    { at: MONDAY, sets: [{ lines: [{ weight: 185, reps: 8 }, { weight: 165, reps: 4 }] }, { lines: [{ weight: 185, reps: 7 }] }] },
+    { at: MONDAY + 7 * DAY, sets: [{ set: 1, extra: false, lines: [{ weight: 195, reps: 6 }] }, { set: 3, extra: false, lines: [{ weight: 185, reps: 9 }] }] },
+    { at: MONDAY, sets: [{ set: 1, extra: false, lines: [{ weight: 185, reps: 8 }, { weight: 165, reps: 4 }] }, { set: 2, extra: false, lines: [{ weight: 185, reps: 7 }] }] },
   ]);
   assert.deepEqual(exercise(data, log, "lat-pulldown"), { points: [], records: { weight: null, e1rm: null, reps: [] }, sessions: [] });
 });

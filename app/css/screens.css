@@ -53,6 +53,45 @@
   white-space: nowrap;
 }
 
+/* Today beside last time, set by set (compare.js), on the Day screen and in
+   the plan: a plain table, set apart by space and muted words, never boxed. */
+.compare {
+  width: 100%;
+  margin-top: var(--space-2);
+  border-collapse: collapse;
+  font-size: var(--type-16);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--leading-heading);
+}
+
+.compare th,
+.compare td {
+  padding-block: var(--space-1);
+  padding-inline: 0 var(--space-3);
+  font-weight: var(--weight-regular);
+  text-align: start;
+  vertical-align: baseline;
+}
+
+.compare thead th,
+.compare tbody th,
+.compare-last {
+  color: var(--color-muted);
+}
+
+.compare thead th {
+  font-size: var(--type-14);
+}
+
+.compare tbody th {
+  width: var(--space-7);
+}
+
+/* The set he is at in the plan reads a step stronger than the rest. */
+.compare tr:is([data-mark="now"], [data-mark="next"]) td:not(.compare-last) {
+  font-weight: var(--weight-strong);
+}
+
 /* The bottom of a screen with one main action. It stays in reach however
    long the screen above it is. */
 .footer-actions {
@@ -233,8 +272,13 @@
   margin-block-end: var(--space-1);
 }
 
-.day-length {
-  margin-block-end: var(--space-5);
+/* The length on paper, and History at the other end of the same line. */
+.day-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-end: var(--space-4);
 }
 
 .group + .group {
@@ -247,6 +291,10 @@
   align-items: center;
   gap: var(--space-3);
   padding-block: var(--space-2);
+}
+
+.exercise-row .compare {
+  grid-column: 1 / -1;
 }
 
 .exercise-row .drawing {
@@ -281,6 +329,72 @@
 
 .exercise-weight .up-mark {
   font-size: var(--type-18);
+}
+
+/* ---- History ------------------------------------------------------------ */
+
+/* Each exercise of a day: its last session in one line, opened for its
+   charts and every session. The arrow turns to say it is open. */
+.history-item {
+  border-bottom: var(--hairline) solid var(--color-hairline);
+}
+
+.history-head {
+  display: grid;
+  grid-template-columns: var(--still-size) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-min);
+  padding-block: var(--space-2);
+  list-style: none;
+}
+
+.history-head::-webkit-details-marker {
+  display: none;
+}
+
+.history-head .drawing {
+  width: var(--still-size);
+  height: var(--still-size);
+}
+
+.history-head .icon {
+  color: var(--color-muted);
+  transition: transform var(--duration-quick) var(--ease-out);
+}
+
+details[open] > .history-head .icon {
+  transform: rotate(90deg);
+}
+
+summary.history-head:active {
+  background-color: var(--color-surface);
+}
+
+.history-words {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.history-name {
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-tight);
+}
+
+.history-latest {
+  font-size: var(--type-16);
+}
+
+.history-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-block: var(--space-3) var(--space-5);
+}
+
+.history-body .group-name {
+  margin-block-end: 0;
 }
 
 /* ---- Finish ------------------------------------------------------------- */

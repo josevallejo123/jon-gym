@@ -104,6 +104,10 @@ test("with a history: every screen", async ({ page }) => {
   for (const day of data.days) {
     await openApp(page, `day/${day.id}`);
     await shoot(page, `13-day-${day.id}`);
+    await openApp(page, `history/${day.id}`);
+    await shoot(page, `13-history-${day.id}`);
+    await page.locator(".history-item summary").first().click();
+    await shoot(page, `13-history-${day.id}-open`);
   }
   await openApp(page, "progress");
   await shoot(page, "14-progress");
@@ -132,6 +136,9 @@ test("the player: sets, rests, the sheets, pause, a rest ended while away", asyn
   await shoot(page, "20-set-warm-up");
   await button(page, COPY.showPlan).click();
   await shoot(page, "21-plan");
+  await button(dialog(page), COPY.history).click();
+  await page.locator("dialog[open] .history-item summary").first().click();
+  await shoot(page, "21-history-sheet");
   await page.keyboard.press("Escape");
 
   await button(page, COPY.done).click();
@@ -142,6 +149,9 @@ test("the player: sets, rests, the sheets, pause, a rest ended while away", asyn
   await button(page, COPY.skipRest).click();
   await doneAndSkip(page, 2);
   await shoot(page, "24-set-work");
+  await button(page, COPY.showPlan).click();
+  await shoot(page, "24-plan-mid-workout");
+  await page.keyboard.press("Escape");
 
   await button(page, COPY.adjust).click();
   await shoot(page, "25-adjust");

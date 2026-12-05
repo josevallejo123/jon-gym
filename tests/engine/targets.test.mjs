@@ -63,7 +63,24 @@ test("after calibration the weight holds and each set asks for last time plus on
   assert.equal(t.weight, 185);
   assert.equal(t.change, "hold");
   assert.deepEqual(t.reps, [9, 9, 8, 7]);
-  assert.deepEqual(t.last, { at: MONDAY, sets: [{ weight: 185, reps: 8 }, { weight: 185, reps: 8 }, { weight: 185, reps: 7 }, { weight: 185, reps: 6 }] });
+  const lastSet = (n, reps) => ({ set: n, extra: false, weight: 185, reps, lines: [{ weight: 185, reps }] });
+  assert.deepEqual(t.last, { at: MONDAY, sets: [lastSet(1, 8), lastSet(2, 8), lastSet(3, 7), lastSet(4, 6)] });
+});
+
+test("last time keeps each set's number, every line of a drop, and marks an added set", () => {
+  const sets = [
+    set("barbell-bench-press", 1, [[185, 8], [165, 4]]),
+    { exercise: "barbell-bench-press", set: 2, lines: [], skipped: true },
+    set("barbell-bench-press", 3, [[185, 7]]),
+    set("barbell-bench-press", 4, [[185, 6]]),
+    set("barbell-bench-press", 5, [[175, 9]], { extra: true }),
+  ];
+  const { last } = target(logOf(session(MONDAY, "upper", sets)), "upper", "barbell-bench-press");
+  assert.deepEqual(
+    last.sets.map((s) => [s.set, s.extra, s.weight, s.reps, s.lines.length]),
+    [[1, false, 185, 8, 2], [3, false, 185, 7, 1], [4, false, 185, 6, 1], [5, true, 175, 9, 1]],
+  );
+  assert.deepEqual(last.sets[0].lines, [{ weight: 185, reps: 8 }, { weight: 165, reps: 4 }]);
 });
 
 test("hold keeps each set's target inside the range", () => {

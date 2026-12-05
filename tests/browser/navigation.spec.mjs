@@ -45,7 +45,7 @@ test("a screen opened directly still has a way back, even after a reload", async
 });
 
 test("an address that names nothing shows Home", async ({ page }) => {
-  for (const address of ["day/no-such-day", "exercise/no-such-exercise", "workout", "done"]) {
+  for (const address of ["day/no-such-day", "history/no-such-day", "exercise/no-such-exercise", "workout", "done"]) {
     await openApp(page, address);
     await expect(heading(page)).toHaveText(COPY.appName);
   }

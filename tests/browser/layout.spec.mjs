@@ -3,6 +3,7 @@
 // digits, the top bar past an hour, reduced motion, and always dark. Each
 // runs at both sizes, in both engines.
 
+import { historyTitle } from "../../app/js/ui/copy.js";
 import {
   COPY,
   PROGRESS_COPY,
@@ -63,6 +64,10 @@ test("every screen with a history fits the phone, with full-size tap targets", a
     await expect(heading(page)).toHaveText(day.name);
     await check(page);
     await expectInThumbReach(page, COPY.start);
+    await openApp(page, `history/${day.id}`);
+    await expect(heading(page)).toHaveText(historyTitle(day.name));
+    for (const summary of await page.locator(".history-item summary").all()) await summary.click();
+    await check(page);
   }
   for (const [id, exercise] of Object.entries(data.exercises)) {
     await openApp(page, `exercise/${id}`);
@@ -90,6 +95,10 @@ test("the player, its sheets and the rest fit the phone, with the main action in
   await expectInThumbReach(page, COPY.done);
 
   await button(page, COPY.showPlan).click();
+  await check(page);
+  await button(dialog(page), COPY.history).click();
+  await expect(dialog(page).getByRole("heading", { name: historyTitle(data.days[0].name) })).toBeVisible();
+  for (const summary of await dialog(page).locator(".history-item summary").all()) await summary.click();
   await check(page);
   await page.keyboard.press("Escape");
 

@@ -76,8 +76,9 @@ app/                    the site: only this folder is published (to the gh-pages
   js/platform/          backup.js (when the backup saves), wake-lock.js, updates.js
   js/ui/                copy.js and copy-progress.js (every word that is not workout content),
                         dom.js, routes.js, chart.js (plain SVG charts), drawing.js, handover.js,
-                        target.js, screens/ (lists, player, plan, adjust, finish, progress,
-                        exercise, badges, weigh-in, settings, failed)
+                        target.js, compare.js (today beside last time, set by set), screens/
+                        (lists, player, plan, adjust, finish, progress, exercise, history,
+                        badges, weigh-in, settings, failed)
 tools/app/              serve.mjs, offline-list.mjs, render-icons.mjs, png.mjs, tokens.mjs, site.mjs
 tools/content/          check-workouts.mjs, art-map.json, prepare-art.mjs, contact-sheet.mjs,
                         draw-app-icon.mjs and the drawing helpers

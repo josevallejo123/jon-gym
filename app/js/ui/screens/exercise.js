@@ -41,12 +41,17 @@ function records(history, withWeight) {
   ];
 }
 
-function recentSession(session, withWeight) {
+// One session as logged, set by set, by each set's own number.
+export function recentSession(session, withWeight) {
   return el(
     "li",
     { class: "recent-session" },
     el("h3", { class: "sub-heading" }, shortDateText(session.at)),
-    el("ol", { class: "recent-sets" }, session.sets.filter((set) => !set.skipped && set.lines.length > 0).map((set, index) => el("li", {}, setLineText(index + 1, linesText(set.lines, withWeight))))),
+    el(
+      "ol",
+      { class: "recent-sets" },
+      session.sets.filter((set) => !set.skipped && set.lines.length > 0).map((set, index) => el("li", {}, setLineText(set.set ?? index + 1, linesText(set.lines, withWeight)))),
+    ),
   );
 }
 
