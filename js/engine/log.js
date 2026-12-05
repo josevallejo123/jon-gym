@@ -4,6 +4,7 @@
 // backup, a half-written save) is dropped entry by entry instead of throwing.
 
 import { LOG_KEY, LOG_SCHEMA } from "./constants.js";
+import { correctSession } from "./corrections.js";
 
 export const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 export const isNumber = (value) => typeof value === "number" && Number.isFinite(value);
@@ -46,12 +47,13 @@ function normalizeSet(set) {
   return out;
 }
 
-// One session, or null when it can't be one.
+// One session, with any correction to its sets applied (corrections.js), or
+// null when it can't be one.
 export function normalizeSession(session) {
   if (!isObject(session)) return null;
   const id = typeof session.id === "string" ? session.id : isNumber(session.id) ? String(session.id) : "";
   if (id === "" || typeof session.day !== "string" || !isNumber(session.startedAt)) return null;
-  return {
+  return correctSession({
     id,
     day: session.day,
     programme: typeof session.programme === "string" ? session.programme : null,
@@ -60,7 +62,7 @@ export function normalizeSession(session) {
     finished: session.finished === true,
     bodyweight: isNumber(session.bodyweight) && session.bodyweight > 0 ? session.bodyweight : null,
     sets: Array.isArray(session.sets) ? session.sets.map(normalizeSet).filter(Boolean) : [],
-  };
+  });
 }
 
 function normalizeWeighIn(entry) {

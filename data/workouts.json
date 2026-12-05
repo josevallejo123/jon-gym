@@ -12,7 +12,7 @@
   "plates": [ { "pounds": 45, "count": 2 }, { "pounds": 35, "count": 4 }, { "pounds": 25, "count": 2 }, { "pounds": 15, "count": 2 }, { "pounds": 10, "count": 2 } ],
   "equipment": {
     "barbell":     { "name": "Barbell", "kind": "barbell", "bar": 45 },
-    "trap-bar":    { "name": "Trap bar", "kind": "barbell", "bar": 40 },
+    "trap-bar":    { "name": "Trap bar", "kind": "barbell", "bar": 45 },
     "landmine":    { "name": "Landmine", "kind": "horn" },
     "cable":       { "name": "Cable", "kind": "horn" },
     "cables-both": { "name": "Both cables", "kind": "pair" },
@@ -32,11 +32,11 @@
     "rope-triceps-pushdown":           { "name": "Rope triceps pushdown", "equipment": "cable", "muscle": "triceps", "frames": 2, "still": 2 },
     "swing-arm-lateral-raise":         { "name": "Swing-arm lateral raise", "equipment": "swing-arm", "muscle": "side-delts", "frames": 2, "still": 2 },
     "trap-bar-deadlift":               { "name": "Trap bar deadlift", "equipment": "trap-bar", "muscle": "quads", "frames": 2, "still": 2 },
-    "barbell-split-squat":             { "name": "Barbell split squat", "equipment": "barbell", "muscle": "quads", "frames": 3, "still": 3 },
+    "dumbbell-lunge":                  { "name": "Dumbbell lunge", "equipment": "dumbbells", "muscle": "quads", "frames": 2, "still": 2 },
     "leg-extension":                   { "name": "Leg extension", "equipment": "leg-machine", "muscle": "quads", "frames": 3, "still": 3 },
     "seated-leg-curl":                 { "name": "Seated leg curl", "equipment": "leg-machine", "muscle": "hamstrings", "frames": 2, "still": 2 },
     "standing-dumbbell-calf-raise":    { "name": "Standing dumbbell calf raise", "equipment": "dumbbells", "muscle": "calves", "frames": 2, "still": 2 },
-    "ab-wheel-rollout":                { "name": "Ab wheel rollout", "equipment": "bodyweight", "muscle": "abs", "frames": 2, "still": 2 },
+    "crunch":                          { "name": "Crunch", "equipment": "bodyweight", "muscle": "abs", "frames": 2, "still": 2 },
     "standing-barbell-overhead-press": { "name": "Standing barbell overhead press", "equipment": "barbell", "muscle": "front-delts", "frames": 2, "still": 1 },
     "incline-barbell-bench-press":     { "name": "Incline barbell bench press", "equipment": "barbell", "muscle": "chest", "frames": 2, "still": 1 },
     "cable-crossover":                 { "name": "Cable crossover", "equipment": "cables-both", "muscle": "chest", "frames": 2, "still": 2 },
@@ -75,13 +75,13 @@
       "name": "Lower",
       "blocks": [
         { "kind": "main", "exercise": "trap-bar-deadlift", "sets": 4, "reps": [6, 10], "restSeconds": 150, "warmup": "ramp3" },
-        { "kind": "main", "exercise": "barbell-split-squat", "sets": 3, "reps": [8, 10], "each": "side", "restSeconds": 120, "warmup": "ramp1" },
+        { "kind": "main", "exercise": "dumbbell-lunge", "sets": 3, "reps": [8, 10], "each": "side", "restSeconds": 120, "warmup": "ramp1" },
         { "kind": "superset", "rounds": 3, "restSeconds": 90, "slots": [
           { "exercise": "leg-extension", "reps": [12, 15] },
           { "exercise": "seated-leg-curl", "reps": [10, 12] } ] },
         { "kind": "superset", "rounds": 3, "restSeconds": 90, "slots": [
           { "exercise": "standing-dumbbell-calf-raise", "reps": [12, 15] },
-          { "exercise": "ab-wheel-rollout", "reps": [8, 12] } ] }
+          { "exercise": "crunch", "reps": [15, 25] } ] }
       ]
     },
     {
