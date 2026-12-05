@@ -44,7 +44,7 @@ The owner said no to each of these. Do not add them, even as a small convenience
 - Motivational filler outside real events.
 - Emoji.
 
-Exercises the owner does not do: barbell back squats, front squats and curls with a straight barbell. No decline bench.
+Exercises the owner does not do: barbell back squats, front squats, curls with a straight barbell and the ab wheel. No decline bench.
 
 Copy is plain and in sentence case. Celebration lines, the only words with "!", are for real events alone (a record, a level, a title, a streak week, a badge, finishing), live in one list in `app/js/ui/copy-progress.js`, and appear only on Finish.
 
@@ -68,7 +68,8 @@ app/                    the site: only this folder is published (to the gh-pages
   js/engine/            the tracking engine; the app imports only index.js. targets.js
                         (double progression), loading.js (plates per side, per horn, dials),
                         records.js, rewards.js (XP, levels, streak, badges), stats.js,
-                        history.js, summary.js (Finish), log.js (the log store), backup.js
+                        history.js, summary.js (Finish), log.js (the log store), corrections.js
+                        (fixes to sets already logged), backup.js
                         (GitHub contents API), constants.js (the level curve and other tunables)
   js/logic/             sequence.js (the order of sets and rests), workout.js (state, pure,
                         takes `now`), session.js (state + clock + save), store.js, format.js
@@ -127,6 +128,7 @@ npm run test:live           the walk and the offline check on the published site
 ## Changing things
 
 - **A workout, a rep range, a rest:** edit `app/data/workouts.json`, then check, test and publish. Change the programme only when asked, and only as asked.
+- **A set logged wrong** (the app could not record what was done): add it to `app/js/engine/corrections.js`, matched exactly on the session id, exercise, set number and the line as logged. A fix to `log.json` alone is written over by the phone's copy on its next save. Prove it on the backed-up log (same sessions and set count, only the named sets change, a second pass changes nothing) before publishing.
 - **Refreshing the programme** at the end of a block: read `log.json` on the `log` branch, write the new block into `workouts.json` with a new programme id, keep every logged exercise's ID, then check, test and publish. The history carries over.
 - **The plates, the bar weights or the dumbbell steps:** `"plates"` and `"equipment"` in `workouts.json`. The engine works out every loading and every step from them. One horn cannot make 325 with these plates, and the engine knows it.
 - **The level curve, XP or badge thresholds:** named constants in `app/js/engine/constants.js`; their words are in `copy-progress.js`.

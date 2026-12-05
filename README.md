@@ -102,7 +102,7 @@ The drawings in `app/art/` are made by script from two open sets, and `tools/con
 5. Look at it: `node tools/content/contact-sheet.mjs --only <exercise-id>` writes an image to `test-results/contact-sheet/`, in the app's own colours.
 6. Run `npm run check`, which needs neither source set.
 
-Six exercises use the nearest free drawing of the movement rather than the movement itself: the barbell bent-over row, the barbell split squat, the swing-arm lateral raise (a dumbbell lateral raise), both calf raises, and the ab wheel rollout (a kneeling rollout with a barbell as the roller).
+Five exercises use the nearest free drawing of the movement rather than the movement itself: the barbell bent-over row, the swing-arm lateral raise (a dumbbell lateral raise), both calf raises, and the crunch (drawn with the calves resting on a bench).
 
 ## Licences and credit
 

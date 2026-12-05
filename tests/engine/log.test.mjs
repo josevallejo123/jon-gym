@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { addSession, addWeighIn, createLogStore, emptyLog, mergeLogs } from "../../app/js/engine/index.js";
-import { MONDAY, DAY, memoryStorage, refusingStorage, session, set } from "./helpers.mjs";
+import { MONDAY, DAY, memoryStorage, refusingStorage, session, set, sets } from "./helpers.mjs";
 
 test("an empty log has the §3.5 shape", () => {
   assert.deepEqual(emptyLog(), { schema: 1, sessions: [], weighIns: [] });
@@ -94,4 +94,51 @@ test("a storage that refuses everything never throws", () => {
   const store = createLogStore(refusingStorage());
   assert.deepEqual(store.load(), emptyLog());
   assert.doesNotThrow(() => store.save(emptyLog()));
+});
+
+// corrections.js: the one session corrected after the fact (decisions §3, 2026-12-05).
+const CORRECTED_AT = 1796493936718;
+
+function loggedAsWas(startedAt = CORRECTED_AT) {
+  return session(startedAt, "lower", [
+    ...sets("trap-bar-deadlift", [[160, 8], [160, 9], [160, 10], [160, 10]]),
+    ...sets("barbell-split-squat", [[45, 12], [65, 10], [75, 6]]),
+    set("leg-extension", 1, [[30, 16]]),
+    ...sets("ab-wheel-rollout", [[0, 2], [0, 25], [0, 25]]),
+  ]);
+}
+
+const linesOf = (log) => log.sessions[0].sets.map((s) => `${s.exercise} ${s.set} ${s.lines.map((l) => `${l.weight}x${l.reps}`).join(",")}`);
+
+test("the corrected session reads with the weights and exercises really done", () => {
+  const log = addSession(emptyLog(), loggedAsWas());
+  assert.deepEqual(linesOf(log), [
+    "trap-bar-deadlift 1 165x8", "trap-bar-deadlift 2 165x9", "trap-bar-deadlift 3 165x10", "trap-bar-deadlift 4 165x10",
+    "dumbbell-lunge 1 20x12", "dumbbell-lunge 2 25x10", "dumbbell-lunge 3 30x6",
+    "leg-extension 1 30x16",
+    "crunch 1 0x25", "crunch 2 0x25", "crunch 3 0x25",
+  ]);
+  const { sets: _a, ...rest } = log.sessions[0];
+  const { sets: _b, ...given } = loggedAsWas();
+  assert.deepEqual(rest, given);
+});
+
+test("corrections apply once, on every path, and only to exact matches", () => {
+  const corrected = addSession(emptyLog(), loggedAsWas());
+  const storage = memoryStorage({ "jon-gym.log": JSON.stringify({ schema: 1, sessions: [loggedAsWas()], weighIns: [] }) });
+  assert.deepEqual(createLogStore(storage).load(), corrected);
+  assert.deepEqual(mergeLogs(corrected, corrected), corrected);
+  assert.deepEqual(mergeLogs({ schema: 1, sessions: [loggedAsWas()], weighIns: [] }, corrected), corrected);
+  assert.deepEqual(addSession(corrected, loggedAsWas()), corrected);
+  // A set that doesn't match what was logged is left alone.
+  const other = loggedAsWas();
+  other.sets[0] = set("trap-bar-deadlift", 1, [[185, 5]]);
+  other.sets[4] = set("barbell-split-squat", 1, [[45, 12], [25, 6]]);
+  assert.deepEqual(linesOf(addSession(emptyLog(), other)).slice(0, 5), [
+    "trap-bar-deadlift 1 185x5", "trap-bar-deadlift 2 165x9", "trap-bar-deadlift 3 165x10", "trap-bar-deadlift 4 165x10",
+    "barbell-split-squat 1 45x12,25x6",
+  ]);
+  // Any other session is untouched.
+  const elsewhere = loggedAsWas(CORRECTED_AT + DAY);
+  assert.deepEqual(addSession(emptyLog(), elsewhere).sessions[0].sets, elsewhere.sets);
 });
