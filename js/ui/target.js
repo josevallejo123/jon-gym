@@ -4,7 +4,8 @@
 // still calibrating shows its reps with "Pick today's weight".
 
 import { kindOf, showsWeight } from "../logic/sequence.js";
-import { COPY, eachText, lastTimeText, loadingText, repsWord, upText, weightText } from "./copy.js";
+import { lastBySet } from "./compare.js";
+import { COPY, eachText, lastSetText, lastTimeText, loadingText, repsWord, upText, weightText } from "./copy.js";
 import { el } from "./dom.js";
 
 function numberLine(kind, weight, reps, each, className) {
@@ -41,10 +42,14 @@ export function upMark(target, weight) {
   return up ? el("span", { class: "up-mark reward" }, upText(weight - lastWeight)) : null;
 }
 
-// "Last time: 185 × 8, 8, 7, 7", and the level-up mark where today's weight
-// went up. Only beside a working set.
+// What he did on this same set last time, "Last time, set 1: 45 × 10", so it
+// sits right under today's target; where last time had no such set, all of
+// last time, "Last time: 185 × 8, 8, 7". With the level-up mark where
+// today's weight went up. Only beside a working set.
 export function lastTimeLine({ data, step, weight, target }) {
   if (step.kind !== "work" || !target?.last) return null;
-  const text = lastTimeText(target.last, showsWeight(kindOf(data, step.exercise)));
+  const withWeight = showsWeight(kindOf(data, step.exercise));
+  const same = lastBySet(target.last).get(step.set);
+  const text = same ? lastSetText(step, same.lines, withWeight) : lastTimeText(target.last, withWeight);
   return el("p", { class: "last-time" }, text, upMark(target, weight));
 }

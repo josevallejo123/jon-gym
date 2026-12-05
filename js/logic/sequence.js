@@ -29,6 +29,9 @@ export const showsWeight = (kind) => kind !== "reps" && kind !== "bodyweight";
 // The exercises of a block, as slots: a superset has two, any other block one.
 export const slotsOf = (block) => (block.kind === "superset" ? block.slots : [block]);
 
+// A day's exercises, each once, in the order they first come up.
+export const dayExerciseIds = (day) => [...new Set(day.blocks.flatMap((block) => slotsOf(block).map((slot) => slot.exercise)))];
+
 // How many working sets a block plans for each of its exercises.
 export const plannedSets = (block) => (block.kind === "superset" ? block.rounds : block.sets);
 

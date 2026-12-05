@@ -190,6 +190,10 @@ export function createSession({ data, store, logStore, engine, clock }) {
         nextStep,
         nextWeight: nextStep && workout.weightFor(state, nextStep),
         logged: steps.map((candidate) => workout.loggedOn(state, candidate) ?? null),
+        // The weight each step opens on, and the plan as it was at Start
+        // (each exercise's last time among it), for the plan sheet.
+        weights: steps.map((candidate) => workout.weightFor(state, candidate)),
+        plan: state.plan,
         records: state.records,
         askBodyweight: state.askBodyweight && kind === "bodyweight" && state.phase === "set",
         bodyweight: state.session.bodyweight,

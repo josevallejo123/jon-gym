@@ -4,9 +4,10 @@
 import { blockPlaces, findDay, kindOf, paperSeconds, plannedSets, showsWeight, slotsOf } from "../../logic/sequence.js";
 import { blockName, COPY, paperText, setsAndRange, weightText } from "../copy.js";
 import { backupLine, blockDoneText, levelText, PROGRESS_COPY, streakText, titleText, weekThisText, xpText } from "../copy-progress.js";
+import { compareRows, compareTable } from "../compare.js";
 import { button, el, fixedLine, rowLink, topbar } from "../dom.js";
 import { stillDrawing } from "../drawing.js";
-import { DAYS, dayAddress, PROGRESS, SETTINGS } from "../routes.js";
+import { DAYS, dayAddress, historyAddress, PROGRESS, SETTINGS } from "../routes.js";
 import { upMark } from "../target.js";
 
 function weekMarks(week) {
@@ -107,6 +108,19 @@ function todaysWeight(data, exerciseId, target) {
   return [weightText(target.weight), upMark(target, target.weight)];
 }
 
+// Each planned set's target beside what he did on that set last time; none
+// until the exercise has a last time.
+function todayAndLast(data, block, slot, target) {
+  if (!target?.last) return null;
+  const kind = kindOf(data, slot.exercise);
+  const withWeight = showsWeight(kind) && target.weight !== null;
+  const today = Array.from({ length: plannedSets(block) }, (_, index) => ({
+    set: index + 1,
+    lines: [{ weight: target.weight ?? 0, reps: target.reps[index] ?? target.reps.at(-1) }],
+  }));
+  return compareTable({ exerciseName: data.exercises[slot.exercise].name, rows: compareRows(today, target.last), withWeight });
+}
+
 export function dayScreen({ data, day, plan, goBack, onStart }) {
   const places = blockPlaces(day);
   const groups = day.blocks.map((block, index) => {
@@ -130,6 +144,7 @@ export function dayScreen({ data, day, plan, goBack, onStart }) {
               el("p", { class: "exercise-sets muted" }, setsAndRange(plannedSets(block), slot.reps, slot.each)),
             ),
             el("p", { class: "exercise-weight numbers" }, todaysWeight(data, slot.exercise, plan[slot.exercise])),
+            todayAndLast(data, block, slot, plan[slot.exercise]),
           ),
         ),
       ),
@@ -140,7 +155,12 @@ export function dayScreen({ data, day, plan, goBack, onStart }) {
     { class: "screen day" },
     topbar(goBack),
     el("h1", { class: "screen-title" }, day.name),
-    el("p", { class: "day-length muted" }, paperText(paperSeconds(data, day.id))),
+    el(
+      "div",
+      { class: "day-line" },
+      el("p", { class: "day-length muted" }, paperText(paperSeconds(data, day.id))),
+      el("a", { class: "quiet-link", href: historyAddress(day.id) }, COPY.history),
+    ),
     groups,
     el("footer", { class: "footer-actions" }, button(COPY.start, () => onStart(day.id), "button-main")),
   );

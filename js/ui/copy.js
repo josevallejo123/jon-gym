@@ -37,6 +37,17 @@ export const COPY = {
   calibrating: "Pick on the day",
   bodyweightOnly: "Bodyweight",
   repsOnly: "Reps only",
+  // Today beside last time, set by set, and the History screen and sheet
+  history: "History",
+  setColumn: "Set",
+  todayColumn: "Today",
+  lastColumn: "Last time",
+  noSet: "–",
+  weightChart: "Heaviest weight each session",
+  weightName: "Heaviest weight",
+  repsTotalChart: "Reps each session, all sets added up",
+  repsTotalName: "Reps, all sets",
+  everySession: "Every session",
   // The adjust sheet
   weight: "Weight",
   reps: "Reps",
@@ -118,18 +129,34 @@ export function loadingText(load) {
 // One line of a set: "185 × 9", or "9 reps" where the weight is not shown.
 export const liftText = ({ weight, reps }, withWeight = true) => (withWeight ? `${formatNumber(weight)} × ${reps}` : plural(reps, "rep"));
 
-// "Last time: 185 × 8, 8, 7, 7"; a weight that changed between sets is
-// written again: "Last time: 185 × 8, 8, 175 × 9".
-export function lastTimeText(last, withWeight) {
-  if (!last || last.sets.length === 0) return null;
+// A session's sets in one line, "185 × 8, 8, 7, 7"; a weight that changed
+// between sets is written again: "185 × 8, 8, 175 × 9". Without a weight,
+// "15, 16, 17 reps".
+export function setsInLine(sets, withWeight) {
   let previous = null;
-  const parts = last.sets.map(({ weight, reps }) => {
+  const parts = sets.map(({ weight, reps }) => {
     const part = withWeight && weight !== previous ? liftText({ weight, reps }) : String(reps);
     previous = weight;
     return part;
   });
-  return `Last time: ${parts.join(", ")}`;
+  return withWeight ? parts.join(", ") : `${parts.join(", ")} ${repsWord(sets.at(-1)?.reps)}`;
 }
+
+// "Last time: 185 × 8, 8, 7, 7".
+export function lastTimeText(last, withWeight) {
+  if (!last || last.sets.length === 0) return null;
+  return `Last time: ${setsInLine(last.sets, withWeight)}`;
+}
+
+// This set last time, beside today's target on the set screen:
+// "Last time, set 1: 45 × 10", or in a superset "Last time, round 2: 20 × 12".
+export const lastSetText = (step, lines, withWeight) => `Last time, ${step.blockKind === "superset" ? "round" : "set"} ${step.set}: ${linesText(lines, withWeight)}`;
+
+// The accessible name of an exercise's today-and-last-time table.
+export const compareName = (exerciseName) => `${exerciseName}: today and last time, set by set`;
+
+// "Lower history".
+export const historyTitle = (dayName) => `${dayName} history`;
 
 // The level-up mark beside a target that went up: "+10 lb".
 export const upText = (by) => `+${poundsText(by)}`;

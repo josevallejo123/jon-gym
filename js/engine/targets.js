@@ -92,11 +92,20 @@ function repsFromLast(entry, sets, range, capped) {
   return out;
 }
 
+// Last time's sets as logged: each with its set number (a skipped set leaves
+// a gap, an added set is marked extra), its first line as weight and reps,
+// and every line, drops included, so a screen can set each beside today's.
 function lastOf(entry) {
   if (!entry) return null;
   return {
     at: entry.session.startedAt,
-    sets: entry.sets.filter(isLogged).map((s) => ({ weight: s.lines[0].weight, reps: s.lines[0].reps })),
+    sets: entry.sets.filter(isLogged).map((s) => ({
+      set: s.set,
+      extra: s.extra === true,
+      weight: s.lines[0].weight,
+      reps: s.lines[0].reps,
+      lines: s.lines.map((line) => ({ weight: line.weight, reps: line.reps })),
+    })),
   };
 }
 

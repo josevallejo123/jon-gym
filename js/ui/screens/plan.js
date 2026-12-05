@@ -1,9 +1,12 @@
 // The plan of the workout in progress, opened from the player's top bar: the
-// whole workout, block by block, with one mark per working set and what he
-// logged on each set done. It only shows; the player carries on behind it.
+// whole workout, block by block, with one mark per working set and, set by
+// set, today (what he logged once a set is done, the target before) beside
+// last time. It only shows; the player carries on behind it. History opens
+// the day's history over the player.
 
 import { findDay, kindOf, showsWeight } from "../../logic/sequence.js";
-import { blockName, COPY, linesText, setsAndRange, setsDoneText, skippedText } from "../copy.js";
+import { compareRows, compareTable } from "../compare.js";
+import { blockName, COPY, setsAndRange, setsDoneText } from "../copy.js";
 import { button, closeOnBackdrop, el, fill } from "../dom.js";
 import { stillDrawing } from "../drawing.js";
 
@@ -41,6 +44,14 @@ function exerciseRow(data, entries, view) {
   const isHere = entries.some(({ index }) => ["now", "next"].includes(markOf(index, view)));
   const withWeight = showsWeight(kindOf(data, exercise));
   const done = work.map(({ index }) => view.logged[index]).filter(Boolean);
+  const last = view.plan?.[exercise]?.last ?? null;
+  const today = work.map(({ step, index }) => {
+    const mark = markOf(index, view);
+    const logged = view.logged[index];
+    if (logged) return { set: step.set, lines: logged.skipped ? null : logged.lines, skipped: logged.skipped === true, mark };
+    const weight = view.weights?.[index] ?? null;
+    return { set: step.set, lines: weight === null && withWeight ? null : [{ weight: weight ?? 0, reps: step.reps }], mark };
+  });
 
   return el(
     "li",
@@ -61,19 +72,27 @@ function exerciseRow(data, entries, view) {
         ),
         isHere && el("span", { class: "plan-word" }, view.phase === "rest" ? COPY.next : COPY.now),
       ),
-      done.length > 0 && el("ol", { class: "plan-logged" }, done.map((set) => el("li", {}, set.skipped ? skippedText : linesText(set.lines, withWeight)))),
+      (last || done.length > 0) && compareTable({ exerciseName: data.exercises[exercise].name, rows: compareRows(today, last), withWeight }),
     ),
   );
 }
 
-export function planSheet(data) {
+export function planSheet(data, { onHistory }) {
   const list = el("div", { class: "sheet-list plan-list", tabindex: "-1", autofocus: true });
   const sheet = closeOnBackdrop(
     el(
       "dialog",
       { class: "sheet plan-sheet", "aria-labelledby": "plan-title" },
       list,
-      el("footer", { class: "sheet-actions" }, button(COPY.close, () => sheet.close(), "button-main")),
+      el(
+        "footer",
+        { class: "sheet-actions" },
+        button(COPY.history, () => {
+          sheet.close();
+          onHistory();
+        }),
+        button(COPY.close, () => sheet.close(), "button-main"),
+      ),
     ),
   );
 

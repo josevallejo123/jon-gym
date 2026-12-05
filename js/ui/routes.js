@@ -4,6 +4,7 @@
 //   #/                     Home
 //   #/days                 Days
 //   #/day/<day>            Day
+//   #/history/<day>        History: each exercise of a day over time
 //   #/workout              Player (only while a workout is in progress)
 //   #/done                 Finish (only straight after a workout)
 //   #/progress             Progress
@@ -20,6 +21,7 @@ export const BADGES = "#/badges";
 export const SETTINGS = "#/settings";
 
 export const dayAddress = (dayId) => `#/day/${dayId}`;
+export const historyAddress = (dayId) => `#/history/${dayId}`;
 export const exerciseAddress = (exerciseId) => `#/exercise/${exerciseId}`;
 
 // "#/day/upper" -> { section: "day", id: "upper" }.
