@@ -1,5 +1,5 @@
 {
-  "build": "744bb44b63ac",
+  "build": "2128d6904763",
   "files": [
     "art/LICENSE.md",
     "art/app-icon.svg",
@@ -57,8 +57,8 @@
     "art/seated-leg-curl/2.svg",
     "art/single-leg-dumbbell-calf-raise/1.svg",
     "art/single-leg-dumbbell-calf-raise/2.svg",
-    "art/standing-barbell-overhead-press/1.svg",
-    "art/standing-barbell-overhead-press/2.svg",
+    "art/sitting-barbell-overhead-press/1.svg",
+    "art/sitting-barbell-overhead-press/2.svg",
     "art/standing-dumbbell-calf-raise/1.svg",
     "art/standing-dumbbell-calf-raise/2.svg",
     "art/swing-arm-lateral-raise/1.svg",

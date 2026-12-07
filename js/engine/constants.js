@@ -46,7 +46,7 @@ export const STREAK_HOLD = 4;
 // Badge milestones (BRIEF §5).
 export const PLATE_MILESTONES = [135, 185, 225, 275, 315, 365];
 export const TOTAL_MILESTONES = [600, 800, 1000];
-export const TOTAL_LIFTS = ["barbell-bench-press", "trap-bar-deadlift", "standing-barbell-overhead-press"];
+export const TOTAL_LIFTS = ["barbell-bench-press", "trap-bar-deadlift", "sitting-barbell-overhead-press"];
 export const WORKOUT_MILESTONES = [10, 50, 100, 250, 500];
 export const VOLUME_MILESTONES = [100000, 500000, 1000000, 5000000];
 export const STREAK_MILESTONES = [4, 12, 26, 52];
