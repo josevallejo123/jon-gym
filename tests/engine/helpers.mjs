@@ -53,7 +53,7 @@ export const logOf = (...list) => list.reduce((log, s) => addSession(log, s), em
 // The barbell and trap bar main lifts, in the order the days list them.
 export const PLATE_LIFTS = [
   "barbell-bench-press", "barbell-bent-over-row", "trap-bar-deadlift", "barbell-split-squat",
-  "standing-barbell-overhead-press", "incline-barbell-bench-press", "barbell-romanian-deadlift", "barbell-hip-thrust",
+  "sitting-barbell-overhead-press", "incline-barbell-bench-press", "barbell-romanian-deadlift", "barbell-hip-thrust",
 ];
 
 export function memoryStorage(initial = {}) {

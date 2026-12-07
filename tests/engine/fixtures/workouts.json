@@ -231,8 +231,8 @@
       "frames": 2,
       "still": 1
     },
-    "standing-barbell-overhead-press": {
-      "name": "Standing barbell overhead press",
+    "sitting-barbell-overhead-press": {
+      "name": "Sitting barbell overhead press",
       "equipment": "barbell",
       "muscle": "front-delts",
       "frames": 2,
@@ -502,7 +502,7 @@
       "blocks": [
         {
           "kind": "main",
-          "exercise": "standing-barbell-overhead-press",
+          "exercise": "sitting-barbell-overhead-press",
           "sets": 4,
           "reps": [
             6,

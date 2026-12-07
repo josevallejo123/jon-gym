@@ -169,7 +169,7 @@ test("badges: the bench + trap bar deadlift + overhead press total", () => {
   const s = session(MONDAY, "upper", [
     ...sets("barbell-bench-press", [[295, 1]]),
     ...sets("trap-bar-deadlift", [[370, 1]]),
-    ...sets("standing-barbell-overhead-press", [[135, 1]]),
+    ...sets("sitting-barbell-overhead-press", [[135, 1]]),
   ]);
   const p = progress(data, logOf(s), MONDAY);
   assert.ok(badge(p.badges, "total:600").earnedAt);

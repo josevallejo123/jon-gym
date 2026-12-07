@@ -10,7 +10,7 @@ const exercises = Object.fromEntries([
   ex("Swing-arm lateral raise", "swing-arm", "side-delts"), ex("Trap bar deadlift", "trap-bar", "quads"),
   ex("Barbell split squat", "barbell", "quads"), ex("Leg extension", "leg-machine", "quads"),
   ex("Seated leg curl", "leg-machine", "hamstrings"), ex("Standing dumbbell calf raise", "dumbbells", "calves"),
-  ex("Ab wheel rollout", "bodyweight", "abs"), ex("Standing barbell overhead press", "barbell", "front-delts"),
+  ex("Ab wheel rollout", "bodyweight", "abs"), ex("Sitting barbell overhead press", "barbell", "front-delts"),
   ex("Incline barbell bench press", "barbell", "chest"), ex("Cable crossover", "cables-both", "chest"),
   ex("Overhead rope triceps extension", "cable", "triceps"), ex("Dumbbell skull crusher", "dumbbells", "triceps"),
   ex("Pull-up", "pull-up-bar", "back"), ex("Landmine one-arm row", "landmine", "back"),
@@ -65,7 +65,7 @@ const data = {
       superset(slot("leg-extension", [12, 15]), slot("seated-leg-curl", [10, 12])),
       superset(slot("standing-dumbbell-calf-raise", [12, 15]), slot("ab-wheel-rollout", [8, 12])) ] },
     { id: "push", name: "Push", blocks: [
-      main("standing-barbell-overhead-press", 4, [6, 10], 150, "ramp3"),
+      main("sitting-barbell-overhead-press", 4, [6, 10], 150, "ramp3"),
       main("incline-barbell-bench-press", 3, [6, 10], 120, "ramp1"),
       superset(slot("cable-crossover", [12, 15]), slot("swing-arm-lateral-raise", [12, 20])),
       superset(slot("overhead-rope-triceps-extension", [10, 15]), slot("dumbbell-skull-crusher", [10, 12])) ] },

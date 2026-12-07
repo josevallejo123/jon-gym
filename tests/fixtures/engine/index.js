@@ -346,7 +346,7 @@ const MILESTONES = {
   streak: [4, 12, 26, 52],
   records: [10, 50, 100],
 };
-const TOTAL_LIFTS = ["barbell-bench-press", "trap-bar-deadlift", "standing-barbell-overhead-press"];
+const TOTAL_LIFTS = ["barbell-bench-press", "trap-bar-deadlift", "sitting-barbell-overhead-press"];
 
 function badgesOf(data, log, now) {
   const sessions = countingSessions(log);
