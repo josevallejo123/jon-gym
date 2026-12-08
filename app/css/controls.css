@@ -232,7 +232,7 @@
   font-size: var(--type-60);
 }
 
-/* A weight's number is a field: a tap anywhere on it brings up the keypad,
+/* A weight's number is a field: a tap anywhere on it opens the keypad,
    and it reads like the number it was. */
 label.step-value {
   cursor: text;

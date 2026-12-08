@@ -46,7 +46,7 @@ export function adjustSheet({ data, engine, onSave }) {
     save.disabled = !ready();
   };
 
-  // The number between − and + is a field: a tap brings up the keypad, and
+  // The number between − and + is a field: a tap opens the keypad, and
   // what is typed is taken as it is typed. The sheet is not redrawn while he
   // types, so the keypad stays up and a tap on − or + straight after lands;
   // only what depends on the weight is brought up to date.
