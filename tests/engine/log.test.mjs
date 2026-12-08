@@ -142,3 +142,42 @@ test("corrections apply once, on every path, and only to exact matches", () => {
   const elsewhere = loggedAsWas(CORRECTED_AT + DAY);
   assert.deepEqual(addSession(emptyLog(), elsewhere).sessions[0].sets, elsewhere.sets);
 });
+
+// The Push day corrected on 2026-12-07: a press weight, two crossover weights
+// the steps could not make, and the skull-crusher slot now push-ups.
+const PUSH_CORRECTED_AT = 1796688786302;
+const skipped = (exercise, number) => ({ exercise, set: number, lines: [], skipped: true });
+
+function pushAsWas() {
+  return session(PUSH_CORRECTED_AT, "push", [
+    ...sets("sitting-barbell-overhead-press", [[115, 9], [95, 9], [95, 6], [95, 6]]),
+    set("cable-crossover", 1, [[50, 5]]),
+    set("cable-crossover", 2, [[35, 6]]),
+    set("cable-crossover", 3, [[35, 9]]),
+    set("overhead-rope-triceps-extension", 1, [[30, 20]]),
+    skipped("dumbbell-skull-crusher", 1),
+    skipped("dumbbell-skull-crusher", 2),
+    skipped("dumbbell-skull-crusher", 3),
+  ]);
+}
+
+test("the corrected Push day reads as done, skipped sets moved to the new slot", () => {
+  const log = addSession(emptyLog(), pushAsWas());
+  assert.deepEqual(linesOf(log), [
+    "sitting-barbell-overhead-press 1 95x9", "sitting-barbell-overhead-press 2 95x9", "sitting-barbell-overhead-press 3 95x6", "sitting-barbell-overhead-press 4 95x6",
+    "cable-crossover 1 50x5", "cable-crossover 2 30x6", "cable-crossover 3 30x9",
+    "overhead-rope-triceps-extension 1 30x20",
+    "push-up 1 ", "push-up 2 ", "push-up 3 ",
+  ]);
+  assert.ok(log.sessions[0].sets.slice(-3).every((s) => s.skipped === true));
+  assert.deepEqual(mergeLogs(log, log), log);
+});
+
+test("a corrected set edited afterwards keeps the edit", () => {
+  const edited = pushAsWas();
+  edited.sets[0] = set("sitting-barbell-overhead-press", 1, [[105, 8]]);
+  edited.sets[10] = set("push-up", 3, [[0, 15]]);
+  const log = addSession(emptyLog(), edited);
+  assert.equal(linesOf(log)[0], "sitting-barbell-overhead-press 1 105x8");
+  assert.equal(linesOf(log)[10], "push-up 3 0x15");
+});

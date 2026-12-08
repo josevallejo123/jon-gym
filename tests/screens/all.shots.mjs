@@ -125,6 +125,15 @@ test("with a history: every screen", async ({ page }) => {
   }
   await openApp(page, "badges");
   await shoot(page, "17-badges");
+  // Past workouts, the newest of them, and one of its sets open to change.
+  await openApp(page, "past");
+  await shoot(page, "19-past");
+  await page.locator(".screen .row-link").first().click();
+  await page.locator(".set-row").first().waitFor();
+  await shoot(page, "19-past-workout");
+  await page.locator(".set-row").first().click();
+  await shoot(page, "19-past-set");
+  await page.keyboard.press("Escape");
   await openApp(page, "settings");
   await shoot(page, "18-settings");
 });
@@ -155,7 +164,10 @@ test("the player: sets, rests, the sheets, pause, a rest ended while away", asyn
 
   await button(page, COPY.adjust).click();
   await shoot(page, "25-adjust");
-  await dialog(page).getByRole("button", { name: /^Weight: / }).click();
+  // A weight typed in: the field with the keypad's number in it.
+  await dialog(page).getByRole("textbox", { name: COPY.weightField }).fill("32.5");
+  await shoot(page, "25-adjust-typed");
+  await button(dialog(page), COPY.anyWeight).click();
   await shoot(page, "26-adjust-any-weight");
   await dialog(page).locator(".chip").first().click();
   await button(dialog(page), COPY.addDrop).click();

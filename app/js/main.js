@@ -17,6 +17,7 @@ import { failedScreen } from "./ui/screens/failed.js";
 import { finishScreen } from "./ui/screens/finish.js";
 import { historiesOf, historyScreen } from "./ui/screens/history.js";
 import { dayScreen, daysScreen, homeScreen } from "./ui/screens/lists.js";
+import { pastWorkoutScreen, pastWorkoutsScreen } from "./ui/screens/past.js";
 import { playerScreen } from "./ui/screens/player.js";
 import { progressScreen } from "./ui/screens/progress.js";
 import { settingsScreen } from "./ui/screens/settings.js";
@@ -105,6 +106,16 @@ function start(data) {
   sheets.append(weighIn.element);
   const openWeighIn = () => weighIn.show({ from: latestBodyweight(logStore.load()) });
 
+  // A past workout changed on its own screen: kept on the phone, then saved
+  // to GitHub like any other change. Hands back the workout as the log now
+  // holds it.
+  const keepChanged = (workout) => {
+    const next = engine.addSession(logStore.load(), workout);
+    logStore.save(next);
+    backup.saveIfUnsaved();
+    return next.sessions.find((kept) => kept.id === workout.id) ?? workout;
+  };
+
   // How many screens deep he is, kept on each history entry: a screen reached
   // by tapping a link is one deeper than the screen the link was on.
   let depth = -1;
@@ -171,6 +182,9 @@ function start(data) {
       show("progress", progressScreen({ data, progress: progress(), now: now(), goBack, onWeighIn: openWeighIn }));
     } else if (section === "exercise" && data.exercises[id]) {
       show("exercise", exerciseScreen({ data, exerciseId: id, history: engine.exercise(data, log, id), goBack }));
+    } else if (section === "past") {
+      const workout = id && log.sessions.find((kept) => kept.id === id);
+      show("past", workout ? pastWorkoutScreen({ data, engine, workout, goBack, onSave: keepChanged }) : pastWorkoutsScreen({ data, log, goBack }));
     } else if (section === "badges") {
       show("badges", badgesScreen({ data, progress: progress(), goBack }));
     } else if (section === "settings") {

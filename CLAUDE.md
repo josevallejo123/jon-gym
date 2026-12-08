@@ -2,12 +2,12 @@
 
 ## What this is
 
-A workout web app for one person's iPhone, added to the Home Screen from Safari and published on GitHub Pages under `/jon-gym/`. Five fixed workouts (Upper, Lower, Push, Pull, Legs) come round in a rolling order, five a week, about an hour each. The app walks through a workout one set at a time with today's target, how to load it, last time's numbers, timed rests and a line drawing of each exercise. It logs every set (one tap on Done, or Adjust for what really happened), raises the targets by double progression in the equipment's real steps, and tracks records, XP and levels, a weekly streak, badges, stats and charts, all in silence. The log is saved to this repository's `log` branch. The person who maintains it changes it by opening Claude Code in this folder and saying what to change.
+A workout web app for one person's iPhone, added to the Home Screen from Safari and published on GitHub Pages under `/jon-gym/`. Five fixed workouts (Upper, Lower, Push, Pull, Legs) come round in a rolling order, five a week, about an hour each. The app walks through a workout one set at a time with today's target, how to load it, last time's numbers, timed rests and a line drawing of each exercise. It logs every set (one tap on Done, or Adjust for what really happened), lets any set of a past workout be changed afterwards (Past workouts), raises the targets by double progression in the equipment's real steps, and tracks records, XP and levels, a weekly streak, badges, stats and charts, all in silence. The log is saved to this repository's `log` branch. The person who maintains it changes it by opening Claude Code in this folder and saying what to change.
 
 Three things matter more than anything else:
 
 1. **Switching apps must never interfere.** The owner leaves the app constantly, for music or anything else, mid-set and mid-rest, with the screen locked. Every time shown is computed from timestamps, the workout is saved on every change, and reopening the app returns to the same set with the right times.
-2. **Logging is as few taps as possible.** A set that goes as planned is one tap. Adjust is taps only. Nothing is typed but the GitHub key, once.
+2. **Logging is as few taps as possible.** A set that goes as planned is one tap. Adjust is taps, except that a tap on the weight lets him type one in (asked for 2026-12-07, for weights the steps do not offer). Nothing else is typed but the GitHub key, once.
 3. **It must look and feel like a designed product, not a web page.** `docs/quality-bar.md` is the list of checkable rules. Build to it and audit against it.
 
 Some files in this folder are local only and listed in `.gitignore`. If a `BRIEF.md` is among them, it is the full approved spec and it wins over this file.
@@ -31,7 +31,7 @@ The owner said no to each of these. Do not add them, even as a small convenience
 - Sound or vibration.
 - Phone notifications, or a server of any kind.
 - AI in the app.
-- Typing to log a set, or notes fields.
+- Typing to log a set, or notes fields. The one exception, asked for by the owner on 2026-12-07: the weight on the adjust sheet can be typed. Reps stay taps.
 - Progress photos, or body measurements other than bodyweight.
 - Nutrition.
 - Accounts or sign-in (the GitHub key is not a sign-in).
@@ -71,14 +71,14 @@ app/                    the site: only this folder is published (to the gh-pages
                         history.js, summary.js (Finish), log.js (the log store), corrections.js
                         (fixes to sets already logged), backup.js
                         (GitHub contents API), constants.js (the level curve and other tunables)
-  js/logic/             sequence.js (the order of sets and rests), workout.js (state, pure,
+  js/logic/             sequence.js (the order of sets and rests), past.js (changing a logged set), workout.js (state, pure,
                         takes `now`), session.js (state + clock + save), store.js, format.js
   js/platform/          backup.js (when the backup saves), wake-lock.js, updates.js
   js/ui/                copy.js and copy-progress.js (every word that is not workout content),
                         dom.js, routes.js, chart.js (plain SVG charts), drawing.js, handover.js,
                         target.js, compare.js (today beside last time, set by set), screens/
                         (lists, player, plan, adjust, finish, progress, exercise, history,
-                        badges, weigh-in, settings, failed)
+                        badges, weigh-in, settings, failed, past: past workouts, to change a set)
 tools/app/              serve.mjs, offline-list.mjs, render-icons.mjs, png.mjs, tokens.mjs, site.mjs
 tools/content/          check-workouts.mjs, art-map.json, prepare-art.mjs, contact-sheet.mjs,
                         draw-app-icon.mjs and the drawing helpers
@@ -129,7 +129,7 @@ npm run test:live           the walk and the offline check on the published site
 ## Changing things
 
 - **A workout, a rep range, a rest:** edit `app/data/workouts.json`, then check, test and publish. Change the programme only when asked, and only as asked.
-- **A set logged wrong** (the app could not record what was done): add it to `app/js/engine/corrections.js`, matched exactly on the session id, exercise, set number and the line as logged. A fix to `log.json` alone is written over by the phone's copy on its next save. Prove it on the backed-up log (same sessions and set count, only the named sets change, a second pass changes nothing) before publishing.
+- **A set logged wrong:** he can change it himself on the phone (Home, Past workouts). When Claude is asked to fix one instead, add it to `app/js/engine/corrections.js`, matched exactly on the session id, exercise, set number and the line as logged. A fix to `log.json` alone is written over by the phone's copy on its next save. Prove it on the backed-up log (same sessions and set count, only the named sets change, a second pass changes nothing) before publishing.
 - **Refreshing the programme** at the end of a block: read `log.json` on the `log` branch, write the new block into `workouts.json` with a new programme id, keep every logged exercise's ID, then check, test and publish. The history carries over.
 - **The plates, the bar weights or the dumbbell steps:** `"plates"` and `"equipment"` in `workouts.json`. The engine works out every loading and every step from them. One horn cannot make 325 with these plates, and the engine knows it.
 - **The level curve, XP or badge thresholds:** named constants in `app/js/engine/constants.js`; their words are in `copy-progress.js`.

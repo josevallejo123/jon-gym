@@ -75,6 +75,18 @@ test("every screen with a history fits the phone, with full-size tap targets", a
     await check(page);
   }
 
+  // Past workouts, one of them, and a set of it open to change.
+  await openApp(page, "past");
+  await expect(heading(page)).toHaveText(COPY.pastWorkouts);
+  await check(page);
+  await page.locator(".screen .row-link").first().click();
+  await expect(page.locator(".set-row").first()).toBeVisible();
+  await check(page);
+  await page.locator(".set-row").first().click();
+  await expect(dialog(page)).toBeVisible();
+  await check(page);
+  await page.keyboard.press("Escape");
+
   await openApp(page);
   await button(page.locator(".screen"), COPY.weighIn).click();
   await expect(dialog(page)).toBeVisible();
@@ -82,7 +94,7 @@ test("every screen with a history fits the phone, with full-size tap targets", a
 });
 
 test("with no history yet, every screen still fits and says so plainly", async ({ page }) => {
-  for (const address of ["", "progress", "badges", "settings", `exercise/${Object.keys(data.exercises)[0]}`]) {
+  for (const address of ["", "progress", "past", "badges", "settings", `exercise/${Object.keys(data.exercises)[0]}`]) {
     await openApp(page, address);
     await check(page);
   }
@@ -104,7 +116,10 @@ test("the player, its sheets and the rest fit the phone, with the main action in
 
   for (let turn = 0; turn < 10 && !(await button(page, COPY.adjust).count()); turn += 1) await doneAndSkip(page);
   await button(page, COPY.adjust).click();
-  await dialog(page).getByRole("button", { name: /^Weight: / }).click();
+  await button(dialog(page), COPY.anyWeight).click();
+  await check(page);
+  // Typing a weight: the field takes it, and the sheet still fits.
+  await dialog(page).getByRole("textbox", { name: COPY.weightField }).fill("37.5");
   await check(page);
   await button(dialog(page), COPY.addDrop).click();
   await check(page);

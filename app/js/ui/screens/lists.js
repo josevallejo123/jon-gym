@@ -7,7 +7,7 @@ import { backupLine, blockDoneText, levelText, PROGRESS_COPY, streakText, titleT
 import { compareRows, compareTable } from "../compare.js";
 import { button, el, fixedLine, rowLink, topbar } from "../dom.js";
 import { stillDrawing } from "../drawing.js";
-import { DAYS, dayAddress, historyAddress, PROGRESS, SETTINGS } from "../routes.js";
+import { DAYS, dayAddress, historyAddress, PAST, PROGRESS, SETTINGS } from "../routes.js";
 import { upMark } from "../target.js";
 
 function weekMarks(week) {
@@ -71,6 +71,7 @@ export function homeScreen({ data, progress, nextDayId, backup, now, onStart, on
         // With the other quiet links, so it reads as a link and not as a label for the days.
         el("a", { class: "quiet-link", href: DAYS }, COPY.days),
         el("a", { class: "quiet-link", href: PROGRESS }, COPY.progress),
+        el("a", { class: "quiet-link", href: PAST }, COPY.pastWorkouts),
         el("button", { class: "quiet-link", type: "button", onclick: onWeighIn }, COPY.weighIn),
         el("a", { class: "quiet-link", href: SETTINGS }, COPY.settings),
       ),

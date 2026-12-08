@@ -756,6 +756,52 @@ summary.history-head:active {
   font-size: var(--type-16);
 }
 
+/* ---- Past workouts ------------------------------------------------------ */
+
+.past-detail {
+  margin-block-end: var(--space-4);
+  font-size: var(--type-16);
+}
+
+.past-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.past-head .drawing {
+  flex: none;
+  width: var(--still-size);
+  height: var(--still-size);
+}
+
+/* Each set a row that taps: its name, and what was logged, as large as a
+   number in a list. */
+.set-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--tap-min);
+  padding-block: var(--space-2);
+  border-bottom: var(--hairline) solid var(--color-hairline);
+  text-align: start;
+}
+
+.set-row:active {
+  background-color: var(--color-surface);
+}
+
+.set-row-name {
+  font-size: var(--type-16);
+}
+
+.set-row-lines {
+  font-size: var(--type-24);
+  text-align: end;
+}
+
 /* ---- Badges ------------------------------------------------------------- */
 
 .badge-list {

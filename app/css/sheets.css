@@ -29,6 +29,7 @@
 }
 
 .field-label {
+  display: block;
   margin-top: var(--space-5);
   margin-bottom: var(--space-2);
   color: var(--color-muted);
@@ -54,6 +55,12 @@
 
 .chips {
   margin-top: var(--space-3);
+}
+
+/* The quiet control under a weight that shows or hides every weight. */
+.adjust-choices {
+  display: flex;
+  justify-content: center;
 }
 
 .adjust-more {

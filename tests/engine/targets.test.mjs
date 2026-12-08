@@ -162,6 +162,20 @@ test("down needs both sessions at the same weight, so it never drops twice runni
   assert.equal(t.change, "hold");
 });
 
+test("a weight typed in off the steps holds as logged, and goes up or down to the next real step", () => {
+  const crossover = (list) => sets("cable-crossover", list);
+  const once = logOf(session(MONDAY, "push", crossover([[50, 5], [30, 6], [30, 9]])));
+  const held = target(once, "push", "cable-crossover");
+  assert.equal(held.weight, 30);
+  assert.equal(held.change, "hold");
+  assert.deepEqual(held.reps, [12, 12, 12]);
+  const top = logOf(session(MONDAY, "push", crossover([[30, 15], [30, 15], [30, 15]])));
+  assert.equal(target(top, "push", "cable-crossover").weight, 35);
+  const low = crossover([[30, 6], [30, 6], [30, 6]]);
+  const twice = logOf(session(MONDAY, "push", low), session(MONDAY + 7 * DAY, "push", low));
+  assert.equal(target(twice, "push", "cable-crossover").weight, 25);
+});
+
 test("down skips unloadable totals and stops at the bar", () => {
   const at = (w) => logOf(session(MONDAY, "upper", bench(Array(4).fill([w, 4]))), session(MONDAY + 7 * DAY, "upper", bench(Array(4).fill([w, 4]))));
   assert.equal(target(at(185), "upper", "barbell-bench-press").weight, 165);
