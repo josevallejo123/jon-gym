@@ -7,7 +7,7 @@
 // progress (js/platform/updates.js).
 
 // Stamped by tools/app/offline-list.mjs with a hash of every file in the app.
-const BUILD = "2128d6904763";
+const BUILD = "5a059c6c9a0d";
 
 const CACHE_PREFIX = "jon-gym-";
 const CACHE = `${CACHE_PREFIX}${BUILD}`;

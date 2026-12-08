@@ -48,6 +48,9 @@ export const BODYWEIGHT_MAX = 400;
 export const REPS_MIN = 1;
 export const REPS_MAX = 50;
 
+// A weight typed on the adjust sheet is taken up to this many pounds.
+export const WEIGHT_MAX = 1000;
+
 // A drop line opens at about this share of the line above, rounded down to a
 // weight the equipment can make.
 export const DROP_SHARE = 0.85;

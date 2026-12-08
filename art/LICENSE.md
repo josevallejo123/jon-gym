@@ -8,8 +8,8 @@ This licence covers the artwork in this folder only. It is separate from the app
 
 The exercise drawings are adapted from two open sets, both CC BY-SA 4.0:
 
-- **Workout Guide** by Bryl Lim, https://github.com/bryllim/workout-guide, at commit `aac599224bb9780305239607ef98540b7e0ce389`. It supplies 16 of the 29 exercises. Workout Guide builds on Everkinetic's artwork.
-- **Everkinetic**, created by Greg Priday and continued as the Everkinetic open data project, https://github.com/everkinetic/data, at commit `446bb9a3d0c3beb6b84f7c9d77dfc8af707a2ab6`. It supplies the other 13: the barbell bench press, barbell bent-over row, incline dumbbell press, dumbbell curl, dumbbell lunge, crunch, sitting barbell overhead press, incline barbell bench press, cable crossover, pull-up, incline dumbbell curl, hammer curl and barbell Romanian deadlift.
+- **Workout Guide** by Bryl Lim, https://github.com/bryllim/workout-guide, at commit `aac599224bb9780305239607ef98540b7e0ce389`. It supplies 15 of the 29 exercises. Workout Guide builds on Everkinetic's artwork.
+- **Everkinetic**, created by Greg Priday and continued as the Everkinetic open data project, https://github.com/everkinetic/data, at commit `446bb9a3d0c3beb6b84f7c9d77dfc8af707a2ab6`. It supplies the other 14: the barbell bench press, barbell bent-over row, incline dumbbell press, dumbbell curl, dumbbell lunge, crunch, sitting barbell overhead press, incline barbell bench press, cable crossover, push-up, pull-up, incline dumbbell curl, hammer curl and barbell Romanian deadlift.
 
 ## What was changed
 

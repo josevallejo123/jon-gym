@@ -232,8 +232,35 @@
   font-size: var(--type-60);
 }
 
-button.step-value:active {
-  background-color: var(--color-surface-pressed);
+/* A weight's number is a field: a tap anywhere on it opens the keypad,
+   and it reads like the number it was. */
+label.step-value {
+  cursor: text;
+}
+
+.step-field {
+  width: var(--weight-field-width);
+  padding: 0;
+  text-align: right;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+@supports (field-sizing: content) {
+  .step-field {
+    width: auto;
+    min-width: var(--weight-field-min);
+    field-sizing: content;
+    text-align: center;
+  }
+}
+
+.step-field::placeholder {
+  color: var(--color-muted);
+}
+
+.step-field:focus-visible {
+  outline-offset: 0;
 }
 
 .step-unit {

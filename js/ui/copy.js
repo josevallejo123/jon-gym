@@ -50,8 +50,9 @@ export const COPY = {
   everySession: "Every session",
   // The adjust sheet
   weight: "Weight",
+  weightField: "Weight in pounds: tap to type any weight",
   reps: "Reps",
-  anyWeight: "Any weight",
+  anyWeight: "Every weight",
   fewerWeights: "Fewer weights",
   addDrop: "Add a drop",
   removeDrop: "Remove this drop",
@@ -63,6 +64,11 @@ export const COPY = {
   fewerReps: "One rep fewer",
   moreReps: "One rep more",
   pounds: "lb",
+  // Past workouts: a workout already logged, set by set, to change
+  pastWorkouts: "Past workouts",
+  pastWorkoutsDetail: "Pick a workout, then tap any set to change it.",
+  pastWorkoutDetail: "Tap any set to change it. Records, XP and badges follow.",
+  noPastWorkouts: "No workouts logged yet.",
   // Weighing in
   bodyweightTitle: "Your bodyweight",
   bodyweightDetail: "Pull-ups count it in their volume. Weigh in from Home to change it.",
@@ -167,6 +173,13 @@ export function linesText(lines, withWeight) {
 }
 
 export const skippedText = "Skipped";
+
+// A set of a past workout: "Set 2", "Round 2" in a superset, or "Extra set".
+export const pastSetName = (set, isRound) => (set.extra ? "Extra set" : `${isRound ? "Round" : "Set"} ${set.set}`);
+// "19 sets logged".
+export const setsLoggedText = (count) => `${plural(count, "set")} logged`;
+// What a set's button says to assistive technology: "Cable crossover, round 2: 30 × 6. Change it."
+export const changeSetName = (exerciseName, setName, lines) => `${exerciseName}, ${setName.toLowerCase()}: ${lines}. Change it.`;
 export const dropName = (number) => `Drop ${number}`;
 export const addRestLabel = (seconds) => `+${seconds} s`;
 export const addRestName = (seconds) => `Add ${plural(seconds, "second")}`;

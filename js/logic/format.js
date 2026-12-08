@@ -28,6 +28,16 @@ export function formatNumber(value) {
   return `${rounded < 0 ? "-" : ""}${grouped}${fraction ? `.${fraction}` : ""}`;
 }
 
+// A weight typed on the adjust sheet: "52.5" -> 52.5, "52,5" -> 52.5 (a
+// keypad set to a comma), to a tenth of a pound as formatNumber() writes it.
+// Null for anything that is not a weight from 0 to `max`.
+export function parseWeight(text, max) {
+  const cleaned = String(text).trim().replace(",", ".");
+  if (!/^(\d+\.?\d*|\.\d+)$/.test(cleaned)) return null;
+  const weight = Math.round(Number(cleaned) * 10) / 10;
+  return weight <= max ? weight : null;
+}
+
 // A day in the phone's local time, as the engine writes dates: "2026-12-04".
 export function isoDate(ms) {
   const date = new Date(ms);

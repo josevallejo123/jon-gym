@@ -11,6 +11,8 @@
 //   #/exercise/<exercise>  Exercise
 //   #/badges               Badges
 //   #/settings             Settings
+//   #/past                 Past workouts
+//   #/past/<workout>       One past workout, set by set, to change
 
 export const HOME = "#/";
 export const DAYS = "#/days";
@@ -19,10 +21,12 @@ export const DONE = "#/done";
 export const PROGRESS = "#/progress";
 export const BADGES = "#/badges";
 export const SETTINGS = "#/settings";
+export const PAST = "#/past";
 
 export const dayAddress = (dayId) => `#/day/${dayId}`;
 export const historyAddress = (dayId) => `#/history/${dayId}`;
 export const exerciseAddress = (exerciseId) => `#/exercise/${exerciseId}`;
+export const pastAddress = (workoutId) => `#/past/${workoutId}`;
 
 // "#/day/upper" -> { section: "day", id: "upper" }.
 export function readAddress(hash) {

@@ -41,7 +41,7 @@
     "incline-barbell-bench-press":     { "name": "Incline barbell bench press", "equipment": "barbell", "muscle": "chest", "frames": 2, "still": 1 },
     "cable-crossover":                 { "name": "Cable crossover", "equipment": "cables-both", "muscle": "chest", "frames": 2, "still": 2 },
     "overhead-rope-triceps-extension": { "name": "Overhead rope triceps extension", "equipment": "cable", "muscle": "triceps", "frames": 2, "still": 1 },
-    "dumbbell-skull-crusher":          { "name": "Dumbbell skull crusher", "equipment": "dumbbells", "muscle": "triceps", "frames": 2, "still": 1 },
+    "push-up":                         { "name": "Push-up", "equipment": "bodyweight", "muscle": "chest", "frames": 2, "still": 1 },
     "pull-up":                         { "name": "Pull-up", "equipment": "pull-up-bar", "muscle": "back", "frames": 2, "still": 2 },
     "landmine-one-arm-row":            { "name": "Landmine one-arm row", "equipment": "landmine", "muscle": "back", "frames": 2, "still": 2 },
     "seated-cable-row":                { "name": "Seated cable row", "equipment": "cable", "muscle": "back", "frames": 3, "still": 3 },
@@ -95,7 +95,7 @@
           { "exercise": "swing-arm-lateral-raise", "reps": [12, 20] } ] },
         { "kind": "superset", "rounds": 3, "restSeconds": 90, "slots": [
           { "exercise": "overhead-rope-triceps-extension", "reps": [10, 15] },
-          { "exercise": "dumbbell-skull-crusher", "reps": [10, 12] } ] }
+          { "exercise": "push-up", "reps": [10, 20] } ] }
       ]
     },
     {

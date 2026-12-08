@@ -94,6 +94,10 @@
   --mark-size: 0.75rem;
   --week-mark-height: 0.5rem;
   --chip-min: 4rem;
+  /* The typed weight on the adjust sheet: room for "52.5", and at least one
+     digit's room while it sizes itself to what is typed. */
+  --weight-field-width: 4ch;
+  --weight-field-min: 1ch;
 
   /* Charts: drawn in SVG by the app's own code (js/ui/chart.js). */
   --chart-line: 2px;

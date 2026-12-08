@@ -143,7 +143,9 @@ function weighted(data, history, item, steps, kind) {
     const down = stepBelow(steps, weight);
     if (down !== null) return { weight: down, reps: repsFromLast(last, sets, range, true), change: "down" };
   }
-  return { weight: roundDown(steps, weight), reps: repsFromLast(last, sets, range, true), change: "hold" };
+  // A hold keeps the weight as logged, one typed in off the steps included:
+  // he made it last time, so he can make it again (2026-12-07).
+  return { weight, reps: repsFromLast(last, sets, range, true), change: "hold" };
 }
 
 function warmupsFor(data, item, weight, steps, kind) {
